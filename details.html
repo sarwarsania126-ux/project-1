@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="View job details and apply on HireHub." />
+    <title>Job Details – HireHub</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/icons/favicon.png" />
+</head>
+<body>
+
+    <!-- ============================================================
+    STICKY NAVBAR
+    ============================================================ -->
+    <header class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container navbar__container">
+            <a href="index.html" class="navbar__logo" aria-label="HireHub Home">
+                <i class="fas fa-briefcase navbar__logo-icon"></i>
+                <span>Hire<span>Hub</span></span>
+            </a>
+            <ul class="navbar__links" id="navbarLinks" role="menubar">
+                <li role="none"><a href="index.html" role="menuitem">Home</a></li>
+                <li role="none"><a href="jobs.html" class="active" role="menuitem">Jobs</a></li>
+                <li role="none"><a href="companies.html" role="menuitem">Companies</a></li>
+                <li role="none"><a href="about.html" role="menuitem">About</a></li>
+                <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+            </ul>
+            <div class="navbar__actions">
+                <button class="navbar__dark-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="login.html" class="btn btn--outline btn--sm">Log In</a>
+                <a href="register.html" class="btn btn--primary btn--sm">Sign Up</a>
+                <button class="navbar__hamburger" id="hamburgerBtn" aria-label="Toggle mobile menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================================
+    JOB DETAILS
+    ============================================================ -->
+    <main style="padding-top: calc(var(--navbar-height) + var(--space-8)); padding-bottom: var(--space-16); background: var(--color-off-white); min-height: 70vh;">
+
+        <div class="container">
+
+            <!-- Breadcrumb -->
+            <nav aria-label="Breadcrumb" style="margin-bottom: var(--space-6); font-size: var(--fs-sm); color: var(--color-text-muted);">
+                <a href="index.html" style="color: var(--color-text-muted);">Home</a>
+                <span style="margin: 0 var(--space-2);">/</span>
+                <a href="jobs.html" style="color: var(--color-text-muted);">Jobs</a>
+                <span style="margin: 0 var(--space-2);">/</span>
+                <span id="breadcrumbJobTitle" style="color: var(--color-text-secondary);">Job Details</span>
+            </nav>
+
+            <!-- Job Details Card -->
+            <div id="jobDetailsContainer">
+                <!-- Dynamically populated by JavaScript -->
+                <div style="text-align: center; padding: var(--space-12) 0;">
+                    <div class="spinner spinner--lg"></div>
+                    <p style="margin-top: var(--space-4); color: var(--color-text-muted);">Loading job details...</p>
+                </div>
+            </div>
+
+            <!-- Related Jobs -->
+            <section aria-labelledby="related-jobs-title" style="margin-top: var(--space-16);">
+                <div class="section-header">
+                    <span class="section-header__tag">Related</span>
+                    <h2 id="related-jobs-title">Similar Jobs</h2>
+                    <p>Explore other opportunities that might interest you.</p>
+                </div>
+                <div class="job-grid" id="relatedJobsGrid">
+                    <!-- Dynamically populated by JavaScript -->
+                    <div style="text-align: center; padding: var(--space-6); color: var(--color-text-muted); grid-column: 1 / -1;">
+                        <div class="spinner spinner--sm"></div> Loading related jobs...
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer class="footer" role="contentinfo">
+        <div class="container footer__container">
+            <div class="footer__brand">
+                <a href="index.html" class="navbar__logo">
+                    <i class="fas fa-briefcase navbar__logo-icon"></i>
+                    <span>Hire<span>Hub</span></span>
+                </a>
+                <p>Connecting talent with opportunity. The modern job portal for the future of work.</p>
+                <div class="footer__social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer__links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="404.html">Careers</a></li>
+                    <li><a href="404.html">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer__links">
+                <h4>For Job Seekers</h4>
+                <ul>
+                    <li><a href="jobs.html">Browse Jobs</a></li>
+                    <li><a href="404.html">Resume Builder</a></li>
+                    <li><a href="404.html">Career Tips</a></li>
+                    <li><a href="404.html">Interview Prep</a></li>
+                </ul>
+            </div>
+            <div class="footer__links">
+                <h4>For Employers</h4>
+                <ul>
+                    <li><a href="404.html">Post a Job</a></li>
+                    <li><a href="404.html">Pricing</a></li>
+                    <li><a href="404.html">Talent Search</a></li>
+                    <li><a href="404.html">Employer Resources</a></li>
+                </ul>
+            </div>
+            <div class="footer__links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="contact.html">Help Center</a></li>
+                    <li><a href="404.html">Privacy Policy</a></li>
+                    <li><a href="404.html">Terms of Service</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <div class="container">
+                <p>&copy; 2026 <strong>HireHub</strong>. All rights reserved. Built with <i class="fas fa-heart" style="color: #e74c3c;"></i> for the future of work.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    BACK TO TOP BUTTON
+    ============================================================ -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- ============================================================
+    TOAST NOTIFICATION CONTAINER
+    ============================================================ -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <!-- ============================================================
+    JAVASCRIPT FILES
+    ============================================================ -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/darkmode.js"></script>
+    <script src="js/bookmark.js"></script>
+    <script src="js/validation.js"></script>
+
+    <!-- ============================================================
+    JOB DETAILS PAGE LOGIC
+    ============================================================ -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ---------- HELPER: GET URL PARAM ----------
+            function getUrlParam(param) {
+                const urlParams = new URLSearchParams(window.location.search);
+                return urlParams.get(param);
+            }
+
+            // ---------- HELPER: GET JOB BY ID ----------
+            function getJobById(id) {
+                if (!window.DATA || !window.DATA.jobs) return null;
+                return window.DATA.jobs.find(function(job) {
+                    return job.id === parseInt(id, 10);
+                });
+            }
+
+            // ---------- HELPER: GET RELATED JOBS ----------
+            function getRelatedJobs(job, limit) {
+                if (!window.DATA || !window.DATA.jobs) return [];
+                limit = limit || 3;
+                return window.DATA.jobs
+                    .filter(function(j) {
+                        return j.id !== job.id && (j.category === job.category || j.company === job.company);
+                    })
+                    .slice(0, limit);
+            }
+
+            // ---------- RENDER JOB DETAILS ----------
+            function renderJobDetails(job) {
+                const container = document.getElementById('jobDetailsContainer');
+                if (!container) return;
+
+                if (!job) {
+                    container.innerHTML = `
+                        <div class="empty-state" style="padding: var(--space-12) 0;">
+                            <div class="empty-state__icon"><i class="fas fa-exclamation-circle"></i></div>
+                            <h3>Job Not Found</h3>
+                            <p>The job listing you're looking for doesn't exist or has been removed.</p>
+                            <a href="jobs.html" class="btn btn--primary">Browse Jobs</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Update page title and breadcrumb
+                document.title = job.title + ' – HireHub';
+                const breadcrumbEl = document.getElementById('breadcrumbJobTitle');
+                if (breadcrumbEl) breadcrumbEl.textContent = job.title;
+
+                const isBookmarked = window.bookmarks && typeof window.bookmarks.isBookmarked === 'function' ?
+                    window.bookmarks.isBookmarked(job.id) :
+                    false;
+
+                const bookmarkIcon = isBookmarked ? 'fas fa-bookmark' : 'far fa-bookmark';
+                const bookmarkLabel = isBookmarked ? 'Remove bookmark' : 'Bookmark job';
+
+                // Format salary
+                const salaryMin = job.salaryMin ? '$' + job.salaryMin.toLocaleString() : 'N/A';
+                const salaryMax = job.salaryMax ? '$' + job.salaryMax.toLocaleString() : 'N/A';
+
+                // Build responsibilities list
+                const responsibilitiesHtml = (job.responsibilities || []).map(function(item) {
+                    return `<li><i class="fas fa-check-circle" style="color: var(--color-primary); margin-right: var(--space-3);"></i> ${item}</li>`;
+                }).join('');
+
+                // Build requirements list
+                const requirementsHtml = (job.requirements || []).map(function(item) {
+                    return `<li><i class="fas fa-check-circle" style="color: var(--color-primary); margin-right: var(--space-3);"></i> ${item}</li>`;
+                }).join('');
+
+                // Build benefits list
+                const benefitsHtml = (job.benefits || []).map(function(item) {
+                    return `<li><i class="fas fa-check-circle" style="color: var(--color-success); margin-right: var(--space-3);"></i> ${item}</li>`;
+                }).join('');
+
+                // Build skills chips
+                const skillsHtml = (job.skills || []).map(function(skill) {
+                    return `<span class="chip">${skill}</span>`;
+                }).join('');
+
+                container.innerHTML = `
+                    <div class="card" style="padding: var(--space-8);">
+                        <!-- Top: Logo + Actions -->
+                        <div style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-6);">
+                            <div style="display: flex; align-items: center; gap: var(--space-4);">
+                                <img src="${job.companyLogo || 'images/logos/default.png'}" alt="${job.company} logo" style="width: 72px; height: 72px; border-radius: var(--radius-lg); object-fit: contain; background: var(--color-gray-50); padding: var(--space-2); border: 1px solid var(--color-border);" />
+                                <div>
+                                    <h1 style="font-size: var(--fs-3xl); font-weight: var(--fw-extrabold); color: var(--color-text-primary); line-height: var(--lh-tight);">${job.title}</h1>
+                                    <p style="font-size: var(--fs-lg); color: var(--color-text-secondary); font-weight: var(--fw-medium);">
+                                        <a href="company-details.html?id=${job.id}" style="color: var(--color-primary);">${job.company}</a>
+                                    </p>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: var(--space-3); flex-wrap: wrap;">
+                                <button class="btn btn--outline btn--sm" id="bookmarkBtn" data-job-id="${job.id}" aria-label="${bookmarkLabel}">
+                                    <i class="${bookmarkIcon}"></i> <span id="bookmarkText">${isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>
+                                </button>
+                                <button class="btn btn--primary" id="applyBtn">
+                                    <i class="fas fa-paper-plane"></i> Apply Now
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Meta Info -->
+                        <div style="display: flex; flex-wrap: wrap; gap: var(--space-6); margin-bottom: var(--space-6); padding: var(--space-4) 0; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+                            <div><span style="color: var(--color-text-muted); font-size: var(--fs-sm); display: block;">Location</span><strong>${job.location}</strong></div>
+                            <div><span style="color: var(--color-text-muted); font-size: var(--fs-sm); display: block;">Job Type</span><strong>${job.type}</strong></div>
+                            <div><span style="color: var(--color-text-muted); font-size: var(--fs-sm); display: block;">Salary</span><strong>${salaryMin} – ${salaryMax}</strong></div>
+                            <div><span style="color: var(--color-text-muted); font-size: var(--fs-sm); display: block;">Experience</span><strong>${job.experience || 'N/A'}</strong></div>
+                            <div><span style="color: var(--color-text-muted); font-size: var(--fs-sm); display: block;">Posted</span><strong>${job.postedAt ? new Date(job.postedAt).toLocaleDateString() : 'N/A'}</strong></div>
+                        </div>
+
+                        <!-- Description -->
+                        <div style="margin-bottom: var(--space-6);">
+                            <h3 style="font-size: var(--fs-xl); font-weight: var(--fw-semibold); margin-bottom: var(--space-3);">Job Description</h3>
+                            <p style="color: var(--color-text-secondary); line-height: var(--lh-relaxed);">${job.description || 'No description provided.'}</p>
+                        </div>
+
+                        <!-- Skills -->
+                        ${skillsHtml ? `
+                        <div style="margin-bottom: var(--space-6);">
+                            <h3 style="font-size: var(--fs-xl); font-weight: var(--fw-semibold); margin-bottom: var(--space-3);">Skills</h3>
+                            <div style="display: flex; flex-wrap: wrap; gap: var(--space-2);">${skillsHtml}</div>
+                        </div>
+                        ` : ''}
+
+                        <!-- Two-column layout for responsibilities & requirements -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); margin-bottom: var(--space-6);">
+                            ${responsibilitiesHtml ? `
+                            <div>
+                                <h3 style="font-size: var(--fs-xl); font-weight: var(--fw-semibold); margin-bottom: var(--space-3);">Key Responsibilities</h3>
+                                <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-2);">${responsibilitiesHtml}</ul>
+                            </div>
+                            ` : ''}
+                            ${requirementsHtml ? `
+                            <div>
+                                <h3 style="font-size: var(--fs-xl); font-weight: var(--fw-semibold); margin-bottom: var(--space-3);">Requirements</h3>
+                                <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-2);">${requirementsHtml}</ul>
+                            </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- Benefits -->
+                        ${benefitsHtml ? `
+                        <div style="margin-bottom: var(--space-6); padding: var(--space-4); background: var(--color-primary-gradient-subtle); border-radius: var(--radius-md);">
+                            <h3 style="font-size: var(--fs-xl); font-weight: var(--fw-semibold); margin-bottom: var(--space-3);"><i class="fas fa-gift" style="color: var(--color-primary); margin-right: var(--space-2);"></i> Benefits</h3>
+                            <ul style="list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2);">${benefitsHtml}</ul>
+                        </div>
+                        ` : ''}
+
+                        <!-- Apply CTA -->
+                        <div style="display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: space-between; align-items: center; padding-top: var(--space-6); border-top: 1px solid var(--color-border);">
+                            <div>
+                                <p style="color: var(--color-text-muted); font-size: var(--fs-sm);">Ready to take the next step?</p>
+                            </div>
+                            <div style="display: flex; gap: var(--space-3); flex-wrap: wrap;">
+                                <button class="btn btn--primary btn--lg" id="applyBtn2"><i class="fas fa-paper-plane"></i> Apply Now</button>
+                                <button class="btn btn--outline btn--lg" id="bookmarkBtn2" data-job-id="${job.id}">
+                                    <i class="${bookmarkIcon}"></i> <span>${isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // ---------- BOOKMARK BUTTON HANDLERS ----------
+                function setupBookmarkButtons() {
+                    const bookmarkBtns = [
+                        document.getElementById('bookmarkBtn'),
+                        document.getElementById('bookmarkBtn2')
+                    ];
+
+                    bookmarkBtns.forEach(function(btn) {
+                        if (!btn) return;
+                        btn.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            const jobId = parseInt(this.dataset.jobId, 10);
+                            if (!isNaN(jobId) && window.bookmarks && typeof window.bookmarks.toggle === 'function') {
+                                const toggled = window.bookmarks.toggle(jobId);
+                                // Update both buttons
+                                const icons = document.querySelectorAll('#bookmarkBtn i, #bookmarkBtn2 i, #bookmarkBtn .fa-bookmark, #bookmarkBtn2 .fa-bookmark');
+                                const texts = document.querySelectorAll('#bookmarkText, #bookmarkBtn2 span:not(.fa-bookmark)');
+                                icons.forEach(function(icon) {
+                                    icon.className = toggled ? 'fas fa-bookmark' : 'far fa-bookmark';
+                                });
+                                texts.forEach(function(text) {
+                                    text.textContent = toggled ? 'Bookmarked' : 'Bookmark';
+                                });
+                                // Update aria-label
+                                bookmarkBtns.forEach(function(b) {
+                                    if (b) b.setAttribute('aria-label', toggled ? 'Remove bookmark' : 'Bookmark job');
+                                });
+                            }
+                        });
+                    });
+                }
+
+                setupBookmarkButtons();
+
+                // ---------- APPLY BUTTON HANDLERS ----------
+                function setupApplyButtons() {
+                    const applyBtns = [
+                        document.getElementById('applyBtn'),
+                        document.getElementById('applyBtn2')
+                    ];
+                    applyBtns.forEach(function(btn) {
+                        if (!btn) return;
+                        btn.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            if (window.showToast) {
+                                window.showToast('Application submitted for "' + job.title + '"! 🎉', 'success');
+                            } else {
+                                alert('Application submitted for "' + job.title + '"!');
+                            }
+                        });
+                    });
+                }
+
+                setupApplyButtons();
+
+                // Re-run bookmark icon sync after DOM update
+                if (window.bookmarks && typeof window.bookmarks.isBookmarked === 'function') {
+                    const isBookmarkedNow = window.bookmarks.isBookmarked(job.id);
+                    const allIcons = document.querySelectorAll('#bookmarkBtn i, #bookmarkBtn2 i, #bookmarkBtn .fa-bookmark, #bookmarkBtn2 .fa-bookmark');
+                    allIcons.forEach(function(icon) {
+                        icon.className = isBookmarkedNow ? 'fas fa-bookmark' : 'far fa-bookmark';
+                    });
+                    const allTexts = document.querySelectorAll('#bookmarkText, #bookmarkBtn2 span:not(.fa-bookmark)');
+                    allTexts.forEach(function(text) {
+                        text.textContent = isBookmarkedNow ? 'Bookmarked' : 'Bookmark';
+                    });
+                }
+            }
+
+            // ---------- RENDER RELATED JOBS ----------
+            function renderRelatedJobs(job) {
+                const container = document.getElementById('relatedJobsGrid');
+                if (!container) return;
+
+                if (!job) {
+                    container.innerHTML = `<p style="text-align: center; color: var(--color-text-muted); grid-column: 1 / -1;">No job data available.</p>`;
+                    return;
+                }
+
+                const related = getRelatedJobs(job, 3);
+
+                if (related.length === 0) {
+                    container.innerHTML = `<p style="text-align: center; color: var(--color-text-muted); grid-column: 1 / -1;">No related jobs found.</p>`;
+                    return;
+                }
+
+                let html = '';
+                related.forEach(function(j) {
+                    const salaryMin = j.salaryMin ? '$' + j.salaryMin.toLocaleString() : 'N/A';
+                    const salaryMax = j.salaryMax ? '$' + j.salaryMax.toLocaleString() : 'N/A';
+                    const skills = (j.skills || []).slice(0, 3).map(function(s) {
+                        return `<span>${s}</span>`;
+                    }).join('');
+
+                    html += `
+                        <div class="job-card" data-job-id="${j.id}">
+                            <div class="job-card__top">
+                                <img src="${j.companyLogo || 'images/logos/default.png'}" alt="${j.company}" class="job-card__logo" loading="lazy" />
+                                <button class="job-card__bookmark" data-job-id="${j.id}" aria-label="Bookmark job">
+                                    <i class="far fa-bookmark"></i>
+                                </button>
+                            </div>
+                            <h3><a href="job-details.html?id=${j.id}">${j.title}</a></h3>
+                            <span class="job-card__company">${j.company}</span>
+                            <div class="job-card__meta">
+                                <span><i class="fas fa-map-marker-alt"></i> ${j.location}</span>
+                                <span><i class="fas fa-clock"></i> ${j.type}</span>
+                                <span><i class="fas fa-dollar-sign"></i> ${salaryMin} – ${salaryMax}</span>
+                            </div>
+                            <div class="job-card__tags">${skills}</div>
+                        </div>
+                    `;
+                });
+
+                container.innerHTML = html;
+
+                // Re-initialize bookmark buttons for related jobs
+                if (window.bookmarks && typeof window.bookmarks.isBookmarked === 'function') {
+                    container.querySelectorAll('.job-card__bookmark').forEach(function(btn) {
+                        const jobId = parseInt(btn.dataset.jobId, 10);
+                        if (!isNaN(jobId)) {
+                            const isBookmarked = window.bookmarks.isBookmarked(jobId);
+                            const icon = btn.querySelector('i');
+                            if (icon) {
+                                icon.className = isBookmarked ? 'fas fa-bookmark' : 'far fa-bookmark';
+                            }
+                            btn.classList.toggle('bookmarked', isBookmarked);
+                            btn.addEventListener('click', function(e) {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                const id = parseInt(this.dataset.jobId, 10);
+                                if (!isNaN(id) && window.bookmarks && typeof window.bookmarks.toggle === 'function') {
+                                    const toggled = window.bookmarks.toggle(id);
+                                    const iconEl = this.querySelector('i');
+                                    if (iconEl) {
+                                        iconEl.className = toggled ? 'fas fa-bookmark' : 'far fa-bookmark';
+                                    }
+                                    this.classList.toggle('bookmarked', toggled);
+                                }
+                            });
+                        }
+                    });
+                }
+            }
+
+            // ---------- INITIALIZE PAGE ----------
+            function initJobDetails() {
+                const jobId = getUrlParam('id');
+                if (!jobId) {
+                    renderJobDetails(null);
+                    renderRelatedJobs(null);
+                    return;
+                }
+
+                const job = getJobById(jobId);
+                renderJobDetails(job);
+                renderRelatedJobs(job);
+
+                // Listen for bookmark updates to sync UI
+                document.addEventListener('bookmarksUpdated', function(e) {
+                    if (job) {
+                        const isBookmarked = window.bookmarks && typeof window.bookmarks.isBookmarked === 'function' ?
+                            window.bookmarks.isBookmarked(job.id) :
+                            false;
+                        const icons = document.querySelectorAll('#bookmarkBtn i, #bookmarkBtn2 i, #bookmarkBtn .fa-bookmark, #bookmarkBtn2 .fa-bookmark');
+                        icons.forEach(function(icon) {
+                            if (icon) icon.className = isBookmarked ? 'fas fa-bookmark' : 'far fa-bookmark';
+                        });
+                        const texts = document.querySelectorAll('#bookmarkText, #bookmarkBtn2 span:not(.fa-bookmark)');
+                        texts.forEach(function(text) {
+                            if (text) text.textContent = isBookmarked ? 'Bookmarked' : 'Bookmark';
+                        });
+                        // Also update related jobs bookmarks
+                        document.querySelectorAll('#relatedJobsGrid .job-card__bookmark').forEach(function(btn) {
+                            const id = parseInt(btn.dataset.jobId, 10);
+                            if (!isNaN(id)) {
+                                const isBm = window.bookmarks.isBookmarked(id);
+                                const icon = btn.querySelector('i');
+                                if (icon) icon.className = isBm ? 'fas fa-bookmark' : 'far fa-bookmark';
+                                btn.classList.toggle('bookmarked', isBm);
+                            }
+                        });
+                    }
+                });
+            }
+
+            // Wait for DOM and data
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', function() {
+                    // Wait for DATA to be ready
+                    if (window.DATA && window.DATA.jobs) {
+                        initJobDetails();
+                    } else {
+                        setTimeout(function() {
+                            if (window.DATA && window.DATA.jobs) {
+                                initJobDetails();
+                            } else {
+                                console.warn('Job details: DATA.jobs not available.');
+                                renderJobDetails(null);
+                                renderRelatedJobs(null);
+                            }
+                        }, 500);
+                    }
+                });
+            } else {
+                setTimeout(function() {
+                    if (window.DATA && window.DATA.jobs) {
+                        initJobDetails();
+                    } else {
+                        console.warn('Job details: DATA.jobs not available.');
+                        renderJobDetails(null);
+                        renderRelatedJobs(null);
+                    }
+                }, 100);
+            }
+
+        })();
+    </script>
+
+</body>
+</html>

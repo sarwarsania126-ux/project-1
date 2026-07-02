@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Company Details – HireHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+    <header class="navbar" id="navbar">
+        <div class="container navbar__container">
+            <a href="index.html" class="navbar__logo"><i class="fas fa-briefcase navbar__logo-icon"></i><span>Hire<span>Hub</span></span></a>
+            <ul class="navbar__links" id="navbarLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="jobs.html">Jobs</a></li>
+                <li><a href="companies.html" class="active">Companies</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="navbar__actions">
+                <button class="navbar__dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+                <a href="login.html" class="btn btn--outline btn--sm">Log In</a>
+                <a href="register.html" class="btn btn--primary btn--sm">Sign Up</a>
+                <button class="navbar__hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main style="padding-top:calc(var(--navbar-height) + var(--space-8));padding-bottom:var(--space-16);background:var(--color-off-white);min-height:70vh;">
+        <div class="container">
+            <nav style="margin-bottom:var(--space-6);font-size:var(--fs-sm);color:var(--color-text-muted);">
+                <a href="index.html" style="color:var(--color-text-muted);">Home</a> <span style="margin:0 var(--space-2);">/</span>
+                <a href="companies.html" style="color:var(--color-text-muted);">Companies</a> <span style="margin:0 var(--space-2);">/</span>
+                <span id="breadcrumbCompanyName" style="color:var(--color-text-secondary);">Company Details</span>
+            </nav>
+            <div id="companyDetailsContainer"><div style="text-align:center;padding:var(--space-12) 0;"><div class="spinner spinner--lg"></div><p style="margin-top:var(--space-4);color:var(--color-text-muted);">Loading company details...</p></div></div>
+            <section style="margin-top:var(--space-16);">
+                <div class="section-header"><span class="section-header__tag">Open Positions</span><h2>Jobs at <span id="companyNameJobs">this company</span></h2><p>Explore current openings and join a great team.</p></div>
+                <div class="job-grid" id="companyJobsGrid"><div style="text-align:center;padding:var(--space-6);color:var(--color-text-muted);grid-column:1/-1;"><div class="spinner spinner--sm"></div> Loading jobs...</div></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__container">
+            <div class="footer__brand">
+                <a href="index.html" class="navbar__logo"><i class="fas fa-briefcase navbar__logo-icon"></i><span>Hire<span>Hub</span></span></a>
+                <p>Connecting talent with opportunity. The modern job portal for the future of work.</p>
+                <div class="footer__social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer__links"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="404.html">Careers</a></li><li><a href="404.html">Blog</a></li></ul></div>
+            <div class="footer__links"><h4>For Job Seekers</h4><ul><li><a href="jobs.html">Browse Jobs</a></li><li><a href="404.html">Resume Builder</a></li><li><a href="404.html">Career Tips</a></li><li><a href="404.html">Interview Prep</a></li></ul></div>
+            <div class="footer__links"><h4>For Employers</h4><ul><li><a href="404.html">Post a Job</a></li><li><a href="404.html">Pricing</a></li><li><a href="404.html">Talent Search</a></li><li><a href="404.html">Employer Resources</a></li></ul></div>
+            <div class="footer__links"><h4>Support</h4><ul><li><a href="contact.html">Help Center</a></li><li><a href="404.html">Privacy Policy</a></li><li><a href="404.html">Terms of Service</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+        </div>
+        <div class="footer__bottom"><div class="container"><p>&copy; 2026 <strong>HireHub</strong>. All rights reserved.</p></div></div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/darkmode.js"></script>
+    <script src="js/bookmark.js"></script>
+    <script src="js/validation.js"></script>
+    <script>
+        (function(){
+            function getUrlParam(p){const u=new URLSearchParams(window.location.search);return u.get(p);}
+            function getCompanyById(id){if(!window.DATA||!window.DATA.companies)return null;return window.DATA.companies.find(c=>c.id===parseInt(id,10));}
+            function getJobsForCompany(name){if(!window.DATA||!window.DATA.jobs)return [];return window.DATA.jobs.filter(j=>j.company===name);}
+            function renderCompanyDetails(c){const cont=document.getElementById('companyDetailsContainer');if(!cont)return;if(!c){cont.innerHTML='<div class="empty-state" style="padding:var(--space-12) 0;"><div class="empty-state__icon"><i class="fas fa-exclamation-circle"></i></div><h3>Company Not Found</h3><p>The company you\'re looking for doesn\'t exist.</p><a href="companies.html" class="btn btn--primary">Browse Companies</a></div>';return;}
+            document.title=c.name+' – HireHub';const be=document.getElementById('breadcrumbCompanyName');if(be)be.textContent=c.name;const cnj=document.getElementById('companyNameJobs');if(cnj)cnj.textContent=c.name;
+            const culture=(c.culture||[]).map(i=>'<span class="chip">'+i+'</span>').join('');
+            const benefits=(c.benefits||[]).map(i=>'<li><i class="fas fa-check-circle" style="color:var(--color-success);margin-right:var(--space-2);"></i> '+i+'</li>').join('');
+            const founded=c.founded?c.founded:'N/A';
+            cont.innerHTML='<div style="width:100%;height:200px;border-radius:var(--radius-xl);overflow:hidden;background:var(--color-primary-gradient);margin-bottom:var(--space-6);position:relative;"><div style="position:absolute;inset:0;background:rgba(0,0,0,0.2);display:flex;align-items:center;justify-content:center;"><h2 style="color:var(--color-white);font-size:var(--fs-4xl);font-weight:var(--fw-extrabold);text-shadow:0 2px 8px rgba(0,0,0,0.2);">'+c.name+'</h2></div></div><div class="card" style="padding:var(--space-6);margin-bottom:var(--space-6);"><div style="display:flex;flex-wrap:wrap;gap:var(--space-6);align-items:flex-start;"><div style="flex-shrink:0;"><img src="https://picsum.photos/seed/'+c.name+'/80/80" alt="'+c.name+'" style="width:80px;height:80px;border-radius:var(--radius-lg);object-fit:contain;background:var(--color-gray-50);padding:var(--space-2);border:1px solid var(--color-border);" /></div><div style="flex:1;"><h1 style="font-size:var(--fs-3xl);font-weight:var(--fw-extrabold);color:var(--color-text-primary);">'+c.name+'</h1><div style="display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-2);"><span style="display:flex;align-items:center;gap:var(--space-2);font-size:var(--fs-sm);color:var(--color-text-secondary);"><i class="fas fa-industry" style="color:var(--color-primary);"></i> '+(c.industry||'N/A')+'</span><span style="display:flex;align-items:center;gap:var(--space-2);font-size:var(--fs-sm);color:var(--color-text-secondary);"><i class="fas fa-map-marker-alt" style="color:var(--color-primary);"></i> '+(c.location||'N/A')+'</span><span style="display:flex;align-items:center;gap:var(--space-2);font-size:var(--fs-sm);color:var(--color-text-secondary);"><i class="fas fa-calendar-alt" style="color:var(--color-primary);"></i> Founded '+founded+'</span><span style="display:flex;align-items:center;gap:var(--space-2);font-size:var(--fs-sm);color:var(--color-text-secondary);"><i class="fas fa-users" style="color:var(--color-primary);"></i> '+(c.size||'N/A')+'</span></div></div><div style="display:flex;gap:var(--space-3);flex-shrink:0;"><a href="'+(c.website||'#')+'" target="_blank" rel="noopener" class="btn btn--primary btn--sm"><i class="fas fa-globe"></i> Website</a></div></div></div><div class="card" style="padding:var(--space-6);margin-bottom:var(--space-6);"><h3 style="font-size:var(--fs-xl);font-weight:var(--fw-semibold);margin-bottom:var(--space-3);">About '+c.name+'</h3><p style="color:var(--color-text-secondary);line-height:var(--lh-relaxed);">'+(c.description||'No description provided.')+'</p></div>'+(culture?'<div class="card" style="padding:var(--space-6);margin-bottom:var(--space-6);"><h3 style="font-size:var(--fs-xl);font-weight:var(--fw-semibold);margin-bottom:var(--space-3);"><i class="fas fa-heart" style="color:var(--color-primary);margin-right:var(--space-2);"></i> Culture &amp; Values</h3><div style="display:flex;flex-wrap:wrap;gap:var(--space-2);">'+culture+'</div></div>':'')+(benefits?'<div class="card" style="padding:var(--space-6);margin-bottom:var(--space-6);background:var(--color-primary-gradient-subtle);"><h3 style="font-size:var(--fs-xl);font-weight:var(--fw-semibold);margin-bottom:var(--space-3);"><i class="fas fa-gift" style="color:var(--color-primary);margin-right:var(--space-2);"></i> Benefits</h3><ul style="list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2);">'+benefits+'</ul></div>':'')+'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:var(--space-4);margin-top:var(--space-4);"><div style="background:var(--color-white);padding:var(--space-4);border-radius:var(--radius-md);text-align:center;border:1px solid var(--color-border);"><div style="font-size:var(--fs-2xl);font-weight:var(--fw-extrabold);color:var(--color-primary);">'+(c.openPositions||0)+'</div><div style="font-size:var(--fs-xs);color:var(--color-text-muted);">Open Positions</div></div><div style="background:var(--color-white);padding:var(--space-4);border-radius:var(--radius-md);text-align:center;border:1px solid var(--color-border);"><div style="font-size:var(--fs-2xl);font-weight:var(--fw-extrabold);color:var(--color-primary);">'+(c.industry||'N/A')+'</div><div style="font-size:var(--fs-xs);color:var(--color-text-muted);">Industry</div></div><div style="background:var(--color-white);padding:var(--space-4);border-radius:var(--radius-md);text-align:center;border:1px solid var(--color-border);"><div style="font-size:var(--fs-2xl);font-weight:var(--fw-extrabold);color:var(--color-primary);">'+(c.location||'N/A')+'</div><div style="font-size:var(--fs-xs);color:var(--color-text-muted);">Location</div></div><div style="background:var(--color-white);padding:var(--space-4);border-radius:var(--radius-md);text-align:center;border:1px solid var(--color-border);"><div style="font-size:var(--fs-2xl);font-weight:var(--fw-extrabold);color:var(--color-primary);">'+(c.size||'N/A')+'</div><div style="font-size:var(--fs-xs);color:var(--color-text-muted);">Company Size</div></div></div>';}
+            function renderCompanyJobs(c){const cont=document.getElementById('companyJobsGrid');if(!cont)return;if(!c){cont.innerHTML='<p style="text-align:center;color:var(--color-text-muted);grid-column:1/-1;">No company data available.</p>';return;}const jobs=getJobsForCompany(c.name);if(jobs.length===0){cont.innerHTML='<div style="text-align:center;padding:var(--space-6);color:var(--color-text-muted);grid-column:1/-1;"><p>No open positions at '+c.name+' right now.</p><p style="font-size:var(--fs-sm);">Check back later or explore other companies.</p><a href="companies.html" class="btn btn--outline btn--sm" style="margin-top:var(--space-3);">Browse Companies</a></div>';return;}let html='';jobs.forEach(function(j){const salMin=j.salaryMin?'$'+j.salaryMin.toLocaleString():'N/A';const salMax=j.salaryMax?'$'+j.salaryMax.toLocaleString():'N/A';const skills=(j.skills||[]).slice(0,3).map(s=>'<span>'+s+'</span>').join('');html+='<div class="job-card" data-job-id="'+j.id+'"><div class="job-card__top"><img src="https://picsum.photos/seed/'+j.company+'/48/48" alt="'+j.company+'" class="job-card__logo" loading="lazy" /><button class="job-card__bookmark" data-job-id="'+j.id+'"><i class="far fa-bookmark"></i></button></div><h3><a href="job-details.html?id='+j.id+'">'+j.title+'</a></h3><span class="job-card__company">'+j.company+'</span><div class="job-card__meta"><span><i class="fas fa-map-marker-alt"></i> '+j.location+'</span><span><i class="fas fa-clock"></i> '+j.type+'</span><span><i class="fas fa-dollar-sign"></i> '+salMin+' – '+salMax+'</span></div><div class="job-card__tags">'+skills+'</div></div>';});
+            cont.innerHTML=html;
+            if(window.bookmarks&&typeof window.bookmarks.isBookmarked==='function'){cont.querySelectorAll('.job-card__bookmark').forEach(function(btn){const id=parseInt(btn.dataset.jobId,10);if(!isNaN(id)){const isBm=window.bookmarks.isBookmarked(id);const icon=btn.querySelector('i');if(icon)icon.className=isBm?'fas fa-bookmark':'far fa-bookmark';btn.classList.toggle('bookmarked',isBm);btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();const id2=parseInt(this.dataset.jobId,10);if(!isNaN(id2)&&window.bookmarks&&typeof window.bookmarks.toggle==='function'){const toggled=window.bookmarks.toggle(id2);const icon2=this.querySelector('i');if(icon2)icon2.className=toggled?'fas fa-bookmark':'far fa-bookmark';this.classList.toggle('bookmarked',toggled);}});}});}
+            }
+            function init(){const id=getUrlParam('id');if(!id){renderCompanyDetails(null);renderCompanyJobs(null);return;}const c=getCompanyById(id);renderCompanyDetails(c);renderCompanyJobs(c);document.addEventListener('bookmarksUpdated',function(e){if(c){document.querySelectorAll('#companyJobsGrid .job-card__bookmark').forEach(function(btn){const id2=parseInt(btn.dataset.jobId,10);if(!isNaN(id2)&&window.bookmarks&&typeof window.bookmarks.isBookmarked==='function'){const isBm=window.bookmarks.isBookmarked(id2);const icon=btn.querySelector('i');if(icon)icon.className=isBm?'fas fa-bookmark':'far fa-bookmark';btn.classList.toggle('bookmarked',isBm);}});}});}
+            if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){if(window.DATA&&window.DATA.companies)init();else setTimeout(function(){if(window.DATA&&window.DATA.companies)init();else{renderCompanyDetails(null);renderCompanyJobs(null);}},500);});}else{setTimeout(function(){if(window.DATA&&window.DATA.companies)init();else{renderCompanyDetails(null);renderCompanyJobs(null);}},100);}
+        })();
+    </script>
+</body>
+</html>

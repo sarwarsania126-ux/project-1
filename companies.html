@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Companies – HireHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+    <header class="navbar" id="navbar">
+        <div class="container navbar__container">
+            <a href="index.html" class="navbar__logo"><i class="fas fa-briefcase navbar__logo-icon"></i><span>Hire<span>Hub</span></span></a>
+            <ul class="navbar__links" id="navbarLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="jobs.html">Jobs</a></li>
+                <li><a href="companies.html" class="active">Companies</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="navbar__actions">
+                <button class="navbar__dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+                <a href="login.html" class="btn btn--outline btn--sm">Log In</a>
+                <a href="register.html" class="btn btn--primary btn--sm">Sign Up</a>
+                <button class="navbar__hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <section class="search-banner" style="padding-top:calc(var(--navbar-height) + var(--space-8));">
+        <div class="container search-banner__container">
+            <div class="search-banner__content">
+                <span class="section-header__tag">Companies</span>
+                <h1>Top <span>Companies</span> Hiring</h1>
+                <p>Discover the world's best companies and find your next career opportunity.</p>
+                <div class="hero__search" style="max-width:100%;background:var(--color-white);">
+                    <div class="hero__search-input"><i class="fas fa-search"></i><input type="text" id="companySearchInput" placeholder="Search companies by name or industry" /></div>
+                    <button class="btn btn--primary" id="searchCompanyBtn">Search</button>
+                </div>
+                <div style="margin-top:var(--space-3);font-size:var(--fs-sm);color:var(--color-text-muted);"><span id="companyResultCount">0</span> companies found</div>
+            </div>
+            <div class="search-banner__image">
+                <img src="/Ai Images of Buildings of the Future World_.jpg" alt="Companies" loading="lazy" />
+            </div>
+        </div>
+    </section>
+
+    <section class="top-companies" style="padding-top:var(--space-8);background:var(--color-off-white);">
+        <div class="container">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-4);margin-bottom:var(--space-6);">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);">
+                    <label for="industryFilter" style="font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--color-text-secondary);">Industry:</label>
+                    <select id="industryFilter" style="width:auto;padding:var(--space-2) var(--space-4);border-radius:var(--radius-md);font-size:var(--fs-sm);background:var(--color-white);border:1px solid var(--color-border);">
+                        <option value="all">All Industries</option>
+                    </select>
+                </div>
+                <div><button class="btn btn--outline btn--sm" id="clearCompanyFilters"><i class="fas fa-times"></i> Clear Filters</button></div>
+            </div>
+            <div class="company-grid" id="companyGrid">
+                <div class="company-card" data-company-id="1">
+                    <img src="/What I Have Learned at Google as a Designer.jpg" alt="Google" loading="lazy" />
+                    <h3>Google</h3>
+                    <p>45 open positions</p>
+                    <p style="font-size:var(--fs-xs);color:var(--color-text-muted);margin-bottom:var(--space-1);">Technology</p>
+                    <a href="company-details.html?id=1" class="btn btn--outline btn--sm">View Jobs</a>
+                </div>
+                <div class="company-card" data-company-id="2">
+                    <img src="/Microsoft finds workers are tired and overwhelmed but AI ready to assist.jpg" alt="Microsoft" loading="lazy" />
+                    <h3>Microsoft</h3>
+                    <p>32 open positions</p>
+                    <p style="font-size:var(--fs-xs);color:var(--color-text-muted);margin-bottom:var(--space-1);">Technology</p>
+                    <a href="company-details.html?id=2" class="btn btn--outline btn--sm">View Jobs</a>
+                </div>
+                <div class="company-card" data-company-id="3">
+                    <img src="/Amazon Updates.jpg" alt="Amazon" loading="lazy" />
+                    <h3>Amazon</h3>
+                    <p>58 open positions</p>
+                    <p style="font-size:var(--fs-xs);color:var(--color-text-muted);margin-bottom:var(--space-1);">E-commerce & Technology</p>
+                    <a href="company-details.html?id=3" class="btn btn--outline btn--sm">View Jobs</a>
+                </div>
+                <div class="company-card" data-company-id="4">
+                    <img src="/Acciones de Apple alcanza un nuevo máximo histórico.jpg" alt="Apple" loading="lazy" />
+                    <h3>Apple</h3>
+                    <p>27 open positions</p>
+                    <p style="font-size:var(--fs-xs);color:var(--color-text-muted);margin-bottom:var(--space-1);">Technology & Design</p>
+                    <a href="company-details.html?id=4" class="btn btn--outline btn--sm">View Jobs</a>
+                </div>
+                <div class="company-card" data-company-id="5">
+                    <img src="/Explore Spotify Wrapped 2023_ Unveiling My Year in Music - iFi audio.jpg" alt="Spotify" loading="lazy" />
+                    <h3>Spotify</h3>
+                    <p>19 open positions</p>
+                    <p style="font-size:var(--fs-xs);color:var(--color-text-muted);margin-bottom:var(--space-1);">Music & Audio Technology</p>
+                    <a href="company-details.html?id=5" class="btn btn--outline btn--sm">View Jobs</a>
+                </div>
+                <div class="company-card" data-company-id="6">
+                    <img src="/NETFLIX WILL BUILD A $903 MILLION MEGA STUDIO IN NEW JERSEY.jpg" alt="Netflix" loading="lazy" />
+                    <h3>Netflix</h3>
+                    <p>14 open positions</p>
+                    <p style="font-size:var(--fs-xs);color:var(--color-text-muted);margin-bottom:var(--space-1);">Entertainment & Technology</p>
+                    <a href="company-details.html?id=6" class="btn btn--outline btn--sm">View Jobs</a>
+                </div>
+            </div>
+            <div id="noCompanyResults" class="empty-state" style="display:none;padding:var(--space-8) 0;">
+                <div class="empty-state__icon"><i class="fas fa-building"></i></div>
+                <h3>No companies found</h3>
+                <p>Try adjusting your search terms or filters to find more companies.</p>
+            </div>
+            <nav class="pagination" id="companyPagination"></nav>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer__container">
+            <div class="footer__brand">
+                <a href="index.html" class="navbar__logo"><i class="fas fa-briefcase navbar__logo-icon"></i><span>Hire<span>Hub</span></span></a>
+                <p>Connecting talent with opportunity. The modern job portal for the future of work.</p>
+                <div class="footer__social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer__links"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="404.html">Careers</a></li><li><a href="404.html">Blog</a></li></ul></div>
+            <div class="footer__links"><h4>For Job Seekers</h4><ul><li><a href="jobs.html">Browse Jobs</a></li><li><a href="404.html">Resume Builder</a></li><li><a href="404.html">Career Tips</a></li><li><a href="404.html">Interview Prep</a></li></ul></div>
+            <div class="footer__links"><h4>For Employers</h4><ul><li><a href="404.html">Post a Job</a></li><li><a href="404.html">Pricing</a></li><li><a href="404.html">Talent Search</a></li><li><a href="404.html">Employer Resources</a></li></ul></div>
+            <div class="footer__links"><h4>Support</h4><ul><li><a href="contact.html">Help Center</a></li><li><a href="404.html">Privacy Policy</a></li><li><a href="404.html">Terms of Service</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+        </div>
+        <div class="footer__bottom"><div class="container"><p>&copy; 2026 <strong>HireHub</strong>. All rights reserved.</p></div></div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/darkmode.js"></script>
+    <script src="js/validation.js"></script>
+    <script>
+        (function(){
+            const grid=document.getElementById('companyGrid');
+            const searchInput=document.getElementById('companySearchInput');
+            const searchBtn=document.getElementById('searchCompanyBtn');
+            const industryFilter=document.getElementById('industryFilter');
+            const clearBtn=document.getElementById('clearCompanyFilters');
+            const resultCount=document.getElementById('companyResultCount');
+            const noResults=document.getElementById('noCompanyResults');
+            const pagination=document.getElementById('companyPagination');
+            let allCompanies=[], filtered=[], currentPage=1, itemsPerPage=6, searchTerm='', industry='all';
+            function loadCompanies(){
+                if(window.DATA&&window.DATA.companies)allCompanies=window.DATA.companies;
+                else{
+                    const cards=grid.querySelectorAll('.company-card');
+                    allCompanies=[];cards.forEach(function(card){const id=parseInt(card.dataset.companyId,10);const name=card.querySelector('h3')?.textContent||'';const logo=card.querySelector('img')?.src||'';const positions=parseInt(card.querySelector('p')?.textContent||'0');const ind=card.querySelectorAll('p')[1]?.textContent||'';allCompanies.push({id,name,logo,openPositions:positions,industry:ind});});
+                }
+                // populate industry filter
+                const inds=new Set();allCompanies.forEach(c=>{if(c.industry)inds.add(c.industry);});
+                const sel=industryFilter;const existing=new Set();sel.querySelectorAll('option').forEach(o=>{if(o.value!=='all')existing.add(o.value);});
+                inds.forEach(function(ind){if(!existing.has(ind)){const opt=document.createElement('option');opt.value=ind;opt.textContent=ind;sel.appendChild(opt);}});
+            }
+            function filterCompanies(){
+                const term=searchTerm.toLowerCase().trim();const ind=industry;
+                filtered=allCompanies.filter(function(c){let ms=true;if(term){const s=(c.name+' '+c.industry).toLowerCase();ms=s.includes(term);}let mi=true;if(ind!=='all')mi=c.industry===ind;return ms&&mi;});
+                if(resultCount)resultCount.textContent=filtered.length;
+                if(noResults)noResults.style.display=filtered.length===0?'block':'none';
+                currentPage=1;renderCompanies();renderPagination();
+            }
+            function renderCompanies(){
+                if(!grid)return;const start=(currentPage-1)*itemsPerPage;const end=start+itemsPerPage;const pageItems=filtered.slice(start,end);
+                const cards=grid.querySelectorAll('.company-card');
+                cards.forEach(function(card){const id=parseInt(card.dataset.companyId,10);const matches=pageItems.some(c=>c.id===id);card.style.display=matches?'block':'none';});
+                const visible=grid.querySelectorAll('.company-card[style*="display: block"]');
+                if(visible.length===0&&filtered.length>0)createMissingCompanyCards(pageItems);
+            }
+            function createMissingCompanyCards(companies){
+                if(!grid)return;const existingIds=[];grid.querySelectorAll('.company-card').forEach(c=>{const id=parseInt(c.dataset.companyId,10);if(!isNaN(id))existingIds.push(id);});
+                companies.forEach(function(c){if(!existingIds.includes(c.id)){const card=document.createElement('div');card.className='company-card';card.dataset.companyId=c.id;card.style.display='block';card.innerHTML='<img src="https://picsum.photos/seed/'+c.name+'/80/80" alt="'+c.name+'" loading="lazy" /><h3>'+c.name+'</h3><p>'+(c.openPositions||0)+' open positions</p><p style="font-size:var(--fs-xs);color:var(--color-text-muted);margin-bottom:var(--space-1);">'+(c.industry||'')+'</p><a href="company-details.html?id='+c.id+'" class="btn btn--outline btn--sm">View Jobs</a>';grid.appendChild(card);}});
+            }
+            function renderPagination(){
+                if(!pagination)return;const total=Math.ceil(filtered.length/itemsPerPage);if(total<=1){pagination.innerHTML='';return;}let html='';const maxVisible=5;let startPage=Math.max(1,currentPage-Math.floor(maxVisible/2));let endPage=Math.min(total,startPage+maxVisible-1);if(endPage-startPage<maxVisible-1)startPage=Math.max(1,endPage-maxVisible+1);
+                html+='<button class="pagination__item '+(currentPage<=1?'disabled':'')+'" data-page="'+(currentPage-1)+'"><i class="fas fa-chevron-left"></i></button>';
+                if(startPage>1){html+='<button class="pagination__item" data-page="1">1</button>';if(startPage>2)html+='<span class="pagination__item pagination__item--dots">…</span>';}
+                for(let i=startPage;i<=endPage;i++)html+='<button class="pagination__item '+(i===currentPage?'active':'')+'" data-page="'+i+'">'+i+'</button>';
+                if(endPage<total){if(endPage<total-1)html+='<span class="pagination__item pagination__item--dots">…</span>';html+='<button class="pagination__item" data-page="'+total+'">'+total+'</button>';}
+                html+='<button class="pagination__item '+(currentPage>=total?'disabled':'')+'" data-page="'+(currentPage+1)+'"><i class="fas fa-chevron-right"></i></button>';
+                pagination.innerHTML=html;
+                pagination.querySelectorAll('.pagination__item:not(.disabled):not(.pagination__item--dots)').forEach(function(btn){btn.addEventListener('click',function(){const page=parseInt(this.dataset.page,10);if(!isNaN(page)&&page!==currentPage){currentPage=page;renderCompanies();renderPagination();if(grid)grid.scrollIntoView({behavior:'smooth',block:'start'});}});});
+            }
+            function init(){
+                loadCompanies();filterCompanies();
+                let debounce=null;
+                searchInput.addEventListener('input',function(){clearTimeout(debounce);debounce=setTimeout(function(){searchTerm=searchInput.value;filterCompanies();},300);});
+                searchBtn.addEventListener('click',function(e){e.preventDefault();searchTerm=searchInput.value;filterCompanies();});
+                searchInput.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();searchTerm=searchInput.value;filterCompanies();}});
+                industryFilter.addEventListener('change',function(){industry=this.value;filterCompanies();});
+                clearBtn.addEventListener('click',function(){searchInput.value='';searchTerm='';industry='all';industryFilter.value='all';filterCompanies();if(window.showToast)window.showToast('Filters cleared.','info');});
+                console.log('Companies page initialized with',allCompanies.length,'companies.');
+            }
+            if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(window.DATA&&window.DATA.companies)init();else setTimeout(function(){if(window.DATA&&window.DATA.companies)init();},500);},100);});}else{setTimeout(function(){if(window.DATA&&window.DATA.companies)init();},100);}
+        })();
+    </script>
+</body>
+</html>

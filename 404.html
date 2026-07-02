@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 – Page Not Found | HireHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+    <header class="navbar" id="navbar">
+        <div class="container navbar__container">
+            <a href="index.html" class="navbar__logo"><i class="fas fa-briefcase navbar__logo-icon"></i><span>Hire<span>Hub</span></span></a>
+            <ul class="navbar__links" id="navbarLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="jobs.html">Jobs</a></li>
+                <li><a href="companies.html">Companies</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="navbar__actions">
+                <button class="navbar__dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+                <a href="login.html" class="btn btn--outline btn--sm">Log In</a>
+                <a href="register.html" class="btn btn--primary btn--sm">Sign Up</a>
+                <button class="navbar__hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main style="min-height:calc(100vh - var(--navbar-height) - 200px);display:flex;align-items:center;justify-content:center;padding:var(--space-8) var(--space-4);background:var(--color-off-white);position:relative;overflow:hidden;">
+        <div style="position:absolute;width:400px;height:400px;background:var(--color-primary);opacity:0.05;border-radius:50%;top:-100px;right:-150px;pointer-events:none;"></div>
+        <div style="position:absolute;width:300px;height:300px;background:var(--color-primary-light);opacity:0.05;border-radius:50%;bottom:-100px;left:-100px;pointer-events:none;"></div>
+        <div style="max-width:640px;width:100%;text-align:center;position:relative;z-index:1;">
+            <div style="font-size:120px;color:var(--color-primary);margin-bottom:var(--space-4);position:relative;display:inline-block;animation:float 6s ease-in-out infinite;">
+                <i class="fas fa-compass"></i>
+                <i class="fas fa-search" style="position:absolute;font-size:32px;color:var(--color-gray-300);top:10px;right:-20px;animation:pulseSoft 2s ease-in-out infinite;"></i>
+                <i class="fas fa-map-pin" style="position:absolute;font-size:28px;color:var(--color-gray-300);bottom:10px;left:-20px;animation:pulseSoft 2.5s ease-in-out infinite 0.5s;"></i>
+            </div>
+            <div style="font-size:var(--fs-6xl);font-weight:var(--fw-black);line-height:1;color:var(--color-text-primary);letter-spacing:var(--tracking-tight);margin-bottom:var(--space-2);">4<span style="background:var(--color-primary-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">0</span>4</div>
+            <h1 style="font-size:var(--fs-3xl);font-weight:var(--fw-bold);color:var(--color-text-primary);margin-bottom:var(--space-3);">Oops! Page Not Found</h1>
+            <p style="font-size:var(--fs-lg);color:var(--color-text-secondary);margin-bottom:var(--space-6);max-width:480px;margin-left:auto;margin-right:auto;">The page you're looking for might have been moved, deleted, or never existed. But don't worry — we can help you find your way back.</p>
+            <div style="max-width:400px;margin:0 auto var(--space-6);display:flex;gap:var(--space-3);">
+                <input type="text" id="errorSearchInput" placeholder="Search for jobs, companies, or topics..." style="flex:1;padding:var(--space-3) var(--space-4);border-radius:var(--radius-full);border:1px solid var(--color-border);background:var(--color-white);font-size:var(--fs-sm);" />
+                <button class="btn btn--primary" id="errorSearchBtn"><i class="fas fa-search"></i> Search</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:var(--space-3);justify-content:center;margin-bottom:var(--space-6);">
+                <a href="index.html" class="btn btn--primary btn--lg"><i class="fas fa-home"></i> Back to Home</a>
+                <a href="jobs.html" class="btn btn--outline btn--lg"><i class="fas fa-briefcase"></i> Browse Jobs</a>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:var(--space-3);justify-content:center;margin-top:var(--space-4);">
+                <a href="index.html" style="font-size:var(--fs-sm);color:var(--color-text-muted);padding:var(--space-1) var(--space-3);border-radius:var(--radius-full);border:1px solid var(--color-border);">Home</a>
+                <a href="jobs.html" style="font-size:var(--fs-sm);color:var(--color-text-muted);padding:var(--space-1) var(--space-3);border-radius:var(--radius-full);border:1px solid var(--color-border);">Jobs</a>
+                <a href="companies.html" style="font-size:var(--fs-sm);color:var(--color-text-muted);padding:var(--space-1) var(--space-3);border-radius:var(--radius-full);border:1px solid var(--color-border);">Companies</a>
+                <a href="about.html" style="font-size:var(--fs-sm);color:var(--color-text-muted);padding:var(--space-1) var(--space-3);border-radius:var(--radius-full);border:1px solid var(--color-border);">About</a>
+                <a href="contact.html" style="font-size:var(--fs-sm);color:var(--color-text-muted);padding:var(--space-1) var(--space-3);border-radius:var(--radius-full);border:1px solid var(--color-border);">Contact</a>
+            </div>
+            <p style="margin-top:var(--space-6);font-size:var(--fs-xs);color:var(--color-text-muted);"><i class="fas fa-lightbulb" style="color:var(--color-warning);"></i> Did you know? The number 404 is often used as a playful reference to the "Page Not Found" error in web culture.</p>
+        </div>
+    </main>
+
+    <footer class="footer" style="margin-top:0;"><div class="container footer__bottom" style="border-top:none;padding:var(--space-4) 0;"><p>&copy; 2026 <strong>HireHub</strong>. All rights reserved.</p></div></footer>
+    <button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/darkmode.js"></script>
+    <script src="js/validation.js"></script>
+    <script>
+        document.getElementById('errorSearchBtn')?.addEventListener('click',function(){const q=document.getElementById('errorSearchInput')?.value?.trim();if(q)window.location.href='jobs.html?search='+encodeURIComponent(q);else if(window.showToast)window.showToast('Please enter a search term.','info');});
+        document.getElementById('errorSearchInput')?.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();document.getElementById('errorSearchBtn')?.click();}});
+        setTimeout(function(){document.getElementById('errorSearchInput')?.focus();},500);
+    </script>
+</body>
+</html>

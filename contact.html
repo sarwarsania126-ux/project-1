@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact – HireHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+    <header class="navbar" id="navbar">
+        <div class="container navbar__container">
+            <a href="index.html" class="navbar__logo"><i class="fas fa-briefcase navbar__logo-icon"></i><span>Hire<span>Hub</span></span></a>
+            <ul class="navbar__links" id="navbarLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="jobs.html">Jobs</a></li>
+                <li><a href="companies.html">Companies</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+            <div class="navbar__actions">
+                <button class="navbar__dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+                <a href="login.html" class="btn btn--outline btn--sm">Log In</a>
+                <a href="register.html" class="btn btn--primary btn--sm">Sign Up</a>
+                <button class="navbar__hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" style="padding-top:calc(var(--navbar-height) + var(--space-12));padding-bottom:var(--space-10);">
+        <div class="container hero__container" style="grid-template-columns:1fr 1fr;gap:var(--space-12);">
+            <div class="hero__content">
+                <span class="hero__badge"><i class="fas fa-envelope"></i> Get in Touch</span>
+                <h1>We'd Love to <span class="hero__highlight">Hear From You</span></h1>
+                <p class="hero__description">Have questions, feedback, or partnership ideas? Reach out to our team — we're here to help.</p>
+                <div style="display:flex;flex-direction:column;gap:var(--space-3);margin-top:var(--space-4);">
+                    <div style="display:flex;align-items:center;gap:var(--space-3);"><i class="fas fa-phone" style="color:var(--color-primary);width:20px;"></i><span style="color:var(--color-text-secondary);">+1 (555) 123-4567</span></div>
+                    <div style="display:flex;align-items:center;gap:var(--space-3);"><i class="fas fa-envelope" style="color:var(--color-primary);width:20px;"></i><span style="color:var(--color-text-secondary);">hello@hirehub.com</span></div>
+                    <div style="display:flex;align-items:center;gap:var(--space-3);"><i class="fas fa-map-marker-alt" style="color:var(--color-primary);width:20px;"></i><span style="color:var(--color-text-secondary);">123 Innovation Drive, San Francisco, CA 94105</span></div>
+                </div>
+            </div>
+            <div class="hero__image"><img src="/Easy Way to Renew Your PSARA License!.jpg" alt="Contact" loading="lazy" style="border-radius:var(--radius-2xl);box-shadow:var(--shadow-xl);" /></div>
+        </div>
+    </section>
+
+    <section style="padding:var(--space-12) 0;background:var(--color-off-white);">
+        <div class="container">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8);">
+                <div class="card" style="padding:var(--space-8);">
+                    <h2 style="font-size:var(--fs-3xl);font-weight:var(--fw-extrabold);margin-bottom:var(--space-2);">Send Us a <span style="color:var(--color-primary);">Message</span></h2>
+                    <p style="color:var(--color-text-muted);margin-bottom:var(--space-6);">Fill out the form below and we'll get back to you within 24 hours.</p>
+                    <form id="contactForm" data-validate>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);">
+                            <div><label for="contactName" style="display:block;font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--color-text-secondary);margin-bottom:var(--space-1);">Full Name *</label><input type="text" id="contactName" placeholder="John Doe" data-validation="required" /></div>
+                            <div><label for="contactEmail" style="display:block;font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--color-text-secondary);margin-bottom:var(--space-1);">Email Address *</label><input type="email" id="contactEmail" placeholder="john@example.com" data-validation="required,email" /></div>
+                        </div>
+                        <div style="margin-top:var(--space-4);"><label for="contactSubject" style="display:block;font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--color-text-secondary);margin-bottom:var(--space-1);">Subject *</label><input type="text" id="contactSubject" placeholder="How can we help?" data-validation="required" /></div>
+                        <div style="margin-top:var(--space-4);"><label for="contactMessage" style="display:block;font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--color-text-secondary);margin-bottom:var(--space-1);">Message *</label><textarea id="contactMessage" rows="5" placeholder="Tell us what you're thinking..." data-validation="required"></textarea></div>
+                        <div style="margin-top:var(--space-4);"><button type="submit" class="btn btn--primary btn--lg" style="width:100%;justify-content:center;"><i class="fas fa-paper-plane"></i> Send Message</button></div>
+                    </form>
+                </div>
+                <div>
+                    <h2 style="font-size:var(--fs-3xl);font-weight:var(--fw-extrabold);margin-bottom:var(--space-2);">Contact <span style="color:var(--color-primary);">Information</span></h2>
+                    <p style="color:var(--color-text-muted);margin-bottom:var(--space-6);">Connect with us through any of these channels.</p>
+                    <div style="display:flex;flex-direction:column;gap:var(--space-4);">
+                        <div class="card" style="display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4);"><div style="width:48px;height:48px;border-radius:var(--radius-full);background:var(--color-primary-gradient-subtle);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-envelope" style="color:var(--color-primary);font-size:var(--fs-xl);"></i></div><div><h4 style="font-size:var(--fs-base);font-weight:var(--fw-semibold);">Email</h4><a href="mailto:hello@hirehub.com" style="color:var(--color-primary);font-size:var(--fs-sm);">hello@hirehub.com</a></div></div>
+                        <div class="card" style="display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4);"><div style="width:48px;height:48px;border-radius:var(--radius-full);background:var(--color-primary-gradient-subtle);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-phone" style="color:var(--color-primary);font-size:var(--fs-xl);"></i></div><div><h4 style="font-size:var(--fs-base);font-weight:var(--fw-semibold);">Phone</h4><a href="tel:+15551234567" style="color:var(--color-primary);font-size:var(--fs-sm);">+1 (555) 123-4567</a></div></div>
+                        <div class="card" style="display:flex;align-items:flex-start;gap:var(--space-4);padding:var(--space-4);"><div style="width:48px;height:48px;border-radius:var(--radius-full);background:var(--color-primary-gradient-subtle);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-map-marker-alt" style="color:var(--color-primary);font-size:var(--fs-xl);"></i></div><div><h4 style="font-size:var(--fs-base);font-weight:var(--fw-semibold);">Office</h4><p style="color:var(--color-text-secondary);font-size:var(--fs-sm);line-height:var(--lh-relaxed);">123 Innovation Drive<br />San Francisco, CA 94105<br />United States</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding:0;background:var(--color-gray-100);">
+        <div style="width:100%;height:320px;background:var(--color-gray-200);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:var(--space-3);color:var(--color-text-muted);position:relative;overflow:hidden;">
+            <div style="position:absolute;inset:0;background:linear-gradient(135deg,var(--color-primary) 0%,var(--color-primary-light) 100%);opacity:0.1;"></div>
+            <div style="position:relative;z-index:1;text-align:center;padding:var(--space-4);"><i class="fas fa-map-marked-alt" style="font-size:48px;color:var(--color-primary);margin-bottom:var(--space-3);"></i><h3 style="font-size:var(--fs-xl);font-weight:var(--fw-semibold);color:var(--color-text-primary);">Find Us Here</h3><p style="color:var(--color-text-secondary);font-size:var(--fs-sm);">123 Innovation Drive, San Francisco, CA 94105</p><div style="margin-top:var(--space-4);display:flex;gap:var(--space-2);justify-content:center;"><span class="chip" style="background:var(--color-primary);color:var(--color-white);">📍 Google Maps</span><span class="chip" style="background:var(--color-primary);color:var(--color-white);">🗺️ Open in Maps</span></div><p style="font-size:var(--fs-xs);color:var(--color-text-muted);margin-top:var(--space-3);">Interactive map placeholder — replace with actual Google Maps embed</p></div>
+        </div>
+    </section>
+
+    <section class="faq" style="background:var(--color-white);">
+        <div class="container">
+            <div class="section-header"><span class="section-header__tag">FAQ</span><h2>Frequently Asked <span>Questions</span></h2><p>Find quick answers to the most common questions about HireHub.</p></div>
+            <div class="faq__accordion">
+                <div class="faq__item"><button class="faq__question" aria-expanded="false"><span>How do I create an account?</span><i class="fas fa-chevron-down"></i></button><div class="faq__answer"><p>Click the "Sign Up" button on the top right corner of the page. Fill in your details, verify your email, and you're ready to start applying for jobs.</p></div></div>
+                <div class="faq__item"><button class="faq__question" aria-expanded="false"><span>Is HireHub free to use?</span><i class="fas fa-chevron-down"></i></button><div class="faq__answer"><p>Yes! HireHub is completely free for job seekers. You can browse jobs, apply, and track your applications at no cost.</p></div></div>
+                <div class="faq__item"><button class="faq__question" aria-expanded="false"><span>How do I apply for a job?</span><i class="fas fa-chevron-down"></i></button><div class="faq__answer"><p>Browse the job listings, click on a job you're interested in, and hit the "Apply Now" button. Follow the instructions to submit your application.</p></div></div>
+                <div class="faq__item"><button class="faq__question" aria-expanded="false"><span>Can companies post jobs for free?</span><i class="fas fa-chevron-down"></i></button><div class="faq__answer"><p>Companies can post jobs with a free basic listing. For enhanced visibility and premium features, we offer paid plans with additional benefits.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer__container">
+            <div class="footer__brand">
+                <a href="index.html" class="navbar__logo"><i class="fas fa-briefcase navbar__logo-icon"></i><span>Hire<span>Hub</span></span></a>
+                <p>Connecting talent with opportunity. The modern job portal for the future of work.</p>
+                <div class="footer__social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer__links"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="404.html">Careers</a></li><li><a href="404.html">Blog</a></li></ul></div>
+            <div class="footer__links"><h4>For Job Seekers</h4><ul><li><a href="jobs.html">Browse Jobs</a></li><li><a href="404.html">Resume Builder</a></li><li><a href="404.html">Career Tips</a></li><li><a href="404.html">Interview Prep</a></li></ul></div>
+            <div class="footer__links"><h4>For Employers</h4><ul><li><a href="404.html">Post a Job</a></li><li><a href="404.html">Pricing</a></li><li><a href="404.html">Talent Search</a></li><li><a href="404.html">Employer Resources</a></li></ul></div>
+            <div class="footer__links"><h4>Support</h4><ul><li><a href="contact.html">Help Center</a></li><li><a href="404.html">Privacy Policy</a></li><li><a href="404.html">Terms of Service</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+        </div>
+        <div class="footer__bottom"><div class="container"><p>&copy; 2026 <strong>HireHub</strong>. All rights reserved.</p></div></div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/darkmode.js"></script>
+    <script src="js/validation.js"></script>
+    <script>
+        document.getElementById('contactForm')?.addEventListener('submit',function(e){
+            setTimeout(function(){
+                if(document.querySelectorAll('#contactForm .invalid').length===0){
+                    if(window.showToast)window.showToast('Thank you for reaching out! We\'ll get back to you within 24 hours. 📬','success');
+                    document.getElementById('contactForm').reset();
+                    document.querySelectorAll('#contactForm .field-error').forEach(function(el){el.style.display='none';el.textContent='';});
+                    document.querySelectorAll('#contactForm .invalid').forEach(function(el){el.classList.remove('invalid');el.setAttribute('aria-invalid','false');});
+                }
+            },100);
+        });
+    </script>
+</body>
+</html>

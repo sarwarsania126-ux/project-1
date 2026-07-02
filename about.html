@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About – HireHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+    <header class="navbar" id="navbar">
+        <div class="container navbar__container">
+            <a href="index.html" class="navbar__logo"><i class="fas fa-briefcase navbar__logo-icon"></i><span>Hire<span>Hub</span></span></a>
+            <ul class="navbar__links" id="navbarLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="jobs.html">Jobs</a></li>
+                <li><a href="companies.html">Companies</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="navbar__actions">
+                <button class="navbar__dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+                <a href="login.html" class="btn btn--outline btn--sm">Log In</a>
+                <a href="register.html" class="btn btn--primary btn--sm">Sign Up</a>
+                <button class="navbar__hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" style="padding-top:calc(var(--navbar-height) + var(--space-12));padding-bottom:var(--space-12);">
+        <div class="container hero__container" style="grid-template-columns:1fr 1fr;gap:var(--space-12);">
+            <div class="hero__content">
+                <span class="hero__badge"><i class="fas fa-info-circle"></i> About Us</span>
+                <h1>We're on a <span class="hero__highlight">Mission</span> to Connect Talent &amp; Opportunity</h1>
+                <p class="hero__description">HireHub was built to transform the way people find work and companies find talent. We believe in a future where every career move is intentional, transparent, and empowering.</p>
+                <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;"><a href="#mission" class="btn btn--primary">Our Mission</a><a href="#team" class="btn btn--outline">Meet the Team</a></div>
+            </div>
+            <div class="hero__image"><img src="/Student Career Guidance Concept Art.jpg" alt="About HireHub" loading="lazy" style="border-radius:var(--radius-2xl);box-shadow:var(--shadow-xl);" /></div>
+        </div>
+    </section>
+
+    <section class="statistics">
+        <div class="container statistics__container">
+            <div class="statistics__item"><span class="statistics__number" data-count="12500">0</span><span class="statistics__label">Jobs Posted</span></div>
+            <div class="statistics__item"><span class="statistics__number" data-count="4800">0</span><span class="statistics__label">Companies</span></div>
+            <div class="statistics__item"><span class="statistics__number" data-count="23000">0</span><span class="statistics__label">Hired Candidates</span></div>
+            <div class="statistics__item"><span class="statistics__number" data-count="97">0</span><span class="statistics__label">% Satisfaction Rate</span></div>
+        </div>
+    </section>
+
+    <section id="mission" class="why-hirehub" style="padding:var(--space-16) 0;background:var(--color-white);">
+        <div class="container why-hirehub__container" style="grid-template-columns:1fr 1fr;gap:var(--space-12);">
+            <div class="why-hirehub__image"><img src="/premium_photo-1682310075673-b408eb1ca6fd.avif" alt="Mission" loading="lazy" /></div>
+            <div class="why-hirehub__content">
+                <span class="section-header__tag">Our Purpose</span>
+                <h2>Mission &amp; <span>Vision</span></h2>
+                <div style="margin-bottom:var(--space-6);"><h3 style="font-size:var(--fs-xl);font-weight:var(--fw-semibold);color:var(--color-primary);margin-bottom:var(--space-2);"><i class="fas fa-bullseye" style="margin-right:var(--space-2);"></i> Mission</h3><p style="color:var(--color-text-secondary);line-height:var(--lh-relaxed);">To empower every professional and organization to find their perfect match — creating a world where work is meaningful, inclusive, and accessible to all.</p></div>
+                <div><h3 style="font-size:var(--fs-xl);font-weight:var(--fw-semibold);color:var(--color-primary);margin-bottom:var(--space-2);"><i class="fas fa-eye" style="margin-right:var(--space-2);"></i> Vision</h3><p style="color:var(--color-text-secondary);line-height:var(--lh-relaxed);">To become the world's most trusted and innovative job platform, where talent meets opportunity seamlessly and career growth knows no boundaries.</p></div>
+                <div style="margin-top:var(--space-6);display:flex;gap:var(--space-4);flex-wrap:wrap;"><div style="display:flex;align-items:center;gap:var(--space-2);"><i class="fas fa-check-circle" style="color:var(--color-success);"></i><span style="font-size:var(--fs-sm);color:var(--color-text-secondary);">Trusted by 4,800+ companies</span></div><div style="display:flex;align-items:center;gap:var(--space-2);"><i class="fas fa-check-circle" style="color:var(--color-success);"></i><span style="font-size:var(--fs-sm);color:var(--color-text-secondary);">23,000+ successful placements</span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories" style="padding:var(--space-16) 0;background:var(--color-off-white);">
+        <div class="container">
+            <div class="section-header"><span class="section-header__tag">Core Values</span><h2>What We <span>Stand For</span></h2><p>Our principles guide everything we do — from product design to customer support.</p></div>
+            <div class="categories__grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));">
+                <div class="category-card" style="text-align:left;padding:var(--space-6);"><div class="category-card__icon"><i class="fas fa-handshake"></i></div><h3>Integrity</h3><p>We act with honesty and transparency in every interaction.</p></div>
+                <div class="category-card" style="text-align:left;padding:var(--space-6);"><div class="category-card__icon"><i class="fas fa-users"></i></div><h3>Inclusivity</h3><p>We believe diversity makes us stronger and more innovative.</p></div>
+                <div class="category-card" style="text-align:left;padding:var(--space-6);"><div class="category-card__icon"><i class="fas fa-lightbulb"></i></div><h3>Innovation</h3><p>We constantly push boundaries to improve the hiring experience.</p></div>
+                <div class="category-card" style="text-align:left;padding:var(--space-6);"><div class="category-card__icon"><i class="fas fa-heart"></i></div><h3>Empathy</h3><p>We listen, understand, and prioritize the needs of our users.</p></div>
+                <div class="category-card" style="text-align:left;padding:var(--space-6);"><div class="category-card__icon"><i class="fas fa-rocket"></i></div><h3>Excellence</h3><p>We strive for quality and excellence in everything we deliver.</p></div>
+                <div class="category-card" style="text-align:left;padding:var(--space-6);"><div class="category-card__icon"><i class="fas fa-leaf"></i></div><h3>Sustainability</h3><p>We build for the long-term, creating lasting value for all.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" style="padding:var(--space-16) 0;background:var(--color-white);">
+        <div class="container">
+            <div class="section-header"><span class="section-header__tag">Our Team</span><h2>Meet the <span>People</span> Behind HireHub</h2><p>Passionate professionals dedicated to making hiring better for everyone.</p></div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--space-6);">
+                <div class="card" style="text-align:center;padding:var(--space-6);"><img src="https://i.pravatar.cc/80?img=1" alt="Alex" style="width:80px;height:80px;border-radius:var(--radius-full);object-fit:cover;margin:0 auto var(--space-3);" /><h4 style="font-size:var(--fs-base);font-weight:var(--fw-semibold);">Alex Rivera</h4><p style="font-size:var(--fs-sm);color:var(--color-text-muted);">CEO &amp; Co-Founder</p></div>
+                <div class="card" style="text-align:center;padding:var(--space-6);"><img src="https://i.pravatar.cc/80?img=2" alt="Jamie" style="width:80px;height:80px;border-radius:var(--radius-full);object-fit:cover;margin:0 auto var(--space-3);" /><h4 style="font-size:var(--fs-base);font-weight:var(--fw-semibold);">Jamie Chen</h4><p style="font-size:var(--fs-sm);color:var(--color-text-muted);">CTO &amp; Co-Founder</p></div>
+                <div class="card" style="text-align:center;padding:var(--space-6);"><img src="https://i.pravatar.cc/80?img=3" alt="Sofia" style="width:80px;height:80px;border-radius:var(--radius-full);object-fit:cover;margin:0 auto var(--space-3);" /><h4 style="font-size:var(--fs-base);font-weight:var(--fw-semibold);">Sofia Martinez</h4><p style="font-size:var(--fs-sm);color:var(--color-text-muted);">Head of Product</p></div>
+                <div class="card" style="text-align:center;padding:var(--space-6);"><img src="https://i.pravatar.cc/80?img=4" alt="Marcus" style="width:80px;height:80px;border-radius:var(--radius-full);object-fit:cover;margin:0 auto var(--space-3);" /><h4 style="font-size:var(--fs-base);font-weight:var(--fw-semibold);">Marcus Johnson</h4><p style="font-size:var(--fs-sm);color:var(--color-text-muted);">Lead Developer</p></div>
+                <div class="card" style="text-align:center;padding:var(--space-6);"><img src="https://i.pravatar.cc/80?img=5" alt="Priya" style="width:80px;height:80px;border-radius:var(--radius-full);object-fit:cover;margin:0 auto var(--space-3);" /><h4 style="font-size:var(--fs-base);font-weight:var(--fw-semibold);">Priya Patel</h4><p style="font-size:var(--fs-sm);color:var(--color-text-muted);">UX/UI Design Lead</p></div>
+                <div class="card" style="text-align:center;padding:var(--space-6);"><img src="https://i.pravatar.cc/80?img=6" alt="Tom" style="width:80px;height:80px;border-radius:var(--radius-full);object-fit:cover;margin:0 auto var(--space-3);" /><h4 style="font-size:var(--fs-base);font-weight:var(--fw-semibold);">Tom Williams</h4><p style="font-size:var(--fs-sm);color:var(--color-text-muted);">Head of Partnerships</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="search-banner" style="padding:var(--space-16) 0;background:var(--color-primary-gradient);color:var(--color-white);">
+        <div class="container search-banner__container" style="grid-template-columns:2fr 1fr;gap:var(--space-12);">
+            <div class="search-banner__content">
+                <span class="section-header__tag" style="background:rgba(255,255,255,0.15);color:var(--color-white);">Join Us</span>
+                <h2 style="font-size:var(--fs-4xl);font-weight:var(--fw-extrabold);line-height:var(--lh-tight);margin-bottom:var(--space-4);">Ready to <span style="text-decoration:underline;text-underline-offset:6px;">Start</span> Your Journey?</h2>
+                <p style="font-size:var(--fs-lg);opacity:0.9;margin-bottom:var(--space-6);max-width:500px;">Whether you're looking for your dream job or the perfect candidate, HireHub is here to help.</p>
+                <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;"><a href="jobs.html" class="btn btn--light btn--lg">Browse Jobs</a><a href="register.html" class="btn btn--outline btn--lg" style="border-color:var(--color-white);color:var(--color-white);">Get Started</a></div>
+            </div>
+            <div class="search-banner__image" style="display:flex;align-items:center;justify-content:center;"><div style="background:rgba(255,255,255,0.1);border-radius:var(--radius-full);width:160px;height:160px;display:flex;align-items:center;justify-content:center;font-size:72px;color:var(--color-white);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.2);"><i class="fas fa-handshake"></i></div></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer__container">
+            <div class="footer__brand">
+                <a href="index.html" class="navbar__logo"><i class="fas fa-briefcase navbar__logo-icon"></i><span>Hire<span>Hub</span></span></a>
+                <p>Connecting talent with opportunity. The modern job portal for the future of work.</p>
+                <div class="footer__social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer__links"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="404.html">Careers</a></li><li><a href="404.html">Blog</a></li></ul></div>
+            <div class="footer__links"><h4>For Job Seekers</h4><ul><li><a href="jobs.html">Browse Jobs</a></li><li><a href="404.html">Resume Builder</a></li><li><a href="404.html">Career Tips</a></li><li><a href="404.html">Interview Prep</a></li></ul></div>
+            <div class="footer__links"><h4>For Employers</h4><ul><li><a href="404.html">Post a Job</a></li><li><a href="404.html">Pricing</a></li><li><a href="404.html">Talent Search</a></li><li><a href="404.html">Employer Resources</a></li></ul></div>
+            <div class="footer__links"><h4>Support</h4><ul><li><a href="contact.html">Help Center</a></li><li><a href="404.html">Privacy Policy</a></li><li><a href="404.html">Terms of Service</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+        </div>
+        <div class="footer__bottom"><div class="container"><p>&copy; 2026 <strong>HireHub</strong>. All rights reserved.</p></div></div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/darkmode.js"></script>
+    <script src="js/validation.js"></script>
+</body>
+</html>

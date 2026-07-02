@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HireHub – Find Your Dream Job</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+        <div class="container navbar__container">
+            <a href="index.html" class="navbar__logo">
+                <i class="fas fa-briefcase navbar__logo-icon"></i>
+                <span>Hire<span>Hub</span></span>
+            </a>
+            <ul class="navbar__links" id="navbarLinks">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="jobs.html">Jobs</a></li>
+                <li><a href="companies.html">Companies</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="navbar__actions">
+                <button class="navbar__dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+                <a href="login.html" class="btn btn--outline btn--sm">Log In</a>
+                <a href="register.html" class="btn btn--primary btn--sm">Sign Up</a>
+                <button class="navbar__hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container hero__container">
+            <div class="hero__content">
+                <span class="hero__badge"><i class="fas fa-rocket"></i> #1 Job Platform</span>
+                <h1>Find Your <br /><span class="hero__highlight">Dream Job</span> Today</h1>
+                <p class="hero__description">Discover thousands of opportunities from the world's best companies. Start your career journey with HireHub — where talent meets opportunity.</p>
+                <div class="hero__search">
+                    <div class="hero__search-input">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Job title, keyword, or company" />
+                    </div>
+                    <div class="hero__search-input">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" placeholder="City or remote" />
+                    </div>
+                    <button class="btn btn--primary btn--lg">Search Jobs</button>
+                </div>
+                <div class="hero__stats">
+                    <div class="hero__stat">
+                        <span class="hero__stat-number" data-count="12500">0</span>
+                        <span class="hero__stat-label">Live Jobs</span>
+                    </div>
+                    <div class="hero__stat">
+                        <span class="hero__stat-number" data-count="4800">0</span>
+                        <span class="hero__stat-label">Companies</span>
+                    </div>
+                    <div class="hero__stat">
+                        <span class="hero__stat-number" data-count="23000">0</span>
+                        <span class="hero__stat-label">Hired</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero__image">
+                <img src="/hero img.jpg" alt="People working together" loading="lazy" />
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUSTED COMPANIES -->
+    <section class="trusted">
+        <div class="container trusted__container">
+            <p class="trusted__label">Trusted by leading companies</p>
+            <div class="trusted__logos">
+                <img src="/What I Have Learned at Google as a Designer.jpg" alt="Google" loading="lazy" />
+                <img src="/Microsoft finds workers are tired and overwhelmed but AI ready to assist.jpg" alt="Microsoft" loading="lazy" />
+                <img src="/Amazon Updates.jpg" alt="Amazon" loading="lazy" />
+                <img src="/Acciones de Apple alcanza un nuevo máximo histórico.jpg" alt="Apple" loading="lazy" />
+                <img src="/Explore Spotify Wrapped 2023_ Unveiling My Year in Music - iFi audio.jpg" alt="Spotify" loading="lazy" />
+                <img src="/NETFLIX WILL BUILD A $903 MILLION MEGA STUDIO IN NEW JERSEY.jpg" alt="Netflix" loading="lazy" />
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-header__tag">Categories</span>
+                <h2>Popular Job Categories</h2>
+                <p>Explore the most in-demand roles across industries.</p>
+            </div>
+            <div class="categories__grid">
+                <a href="jobs.html" class="category-card"><div class="category-card__icon"><i class="fas fa-code"></i></div><h3>Development</h3><p>1,240 jobs</p></a>
+                <a href="jobs.html" class="category-card"><div class="category-card__icon"><i class="fas fa-paint-brush"></i></div><h3>Design</h3><p>680 jobs</p></a>
+                <a href="jobs.html" class="category-card"><div class="category-card__icon"><i class="fas fa-chart-line"></i></div><h3>Marketing</h3><p>920 jobs</p></a>
+                <a href="jobs.html" class="category-card"><div class="category-card__icon"><i class="fas fa-database"></i></div><h3>Data Science</h3><p>540 jobs</p></a>
+                <a href="jobs.html" class="category-card"><div class="category-card__icon"><i class="fas fa-headset"></i></div><h3>Customer Support</h3><p>780 jobs</p></a>
+                <a href="jobs.html" class="category-card"><div class="category-card__icon"><i class="fas fa-shield-alt"></i></div><h3>Security</h3><p>410 jobs</p></a>
+                <a href="jobs.html" class="category-card"><div class="category-card__icon"><i class="fas fa-robot"></i></div><h3>AI &amp; ML</h3><p>320 jobs</p></a>
+                <a href="jobs.html" class="category-card"><div class="category-card__icon"><i class="fas fa-file-invoice"></i></div><h3>Finance</h3><p>560 jobs</p></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED JOBS -->
+    <section class="featured-jobs">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-header__tag">Featured</span>
+                <h2>Featured Jobs</h2>
+                <p>Handpicked opportunities from top employers.</p>
+            </div>
+            <div class="job-grid">
+                <div class="job-card">
+                    <div class="job-card__top">
+                        <img src="https://picsum.photos/seed/logo1/48/48" alt="Company" class="job-card__logo" loading="lazy" />
+                        <button class="job-card__bookmark"><i class="far fa-bookmark"></i></button>
+                    </div>
+                    <h3><a href="job-details.html?id=1">Senior Frontend Developer</a></h3>
+                    <span class="job-card__company">TechFlow Inc.</span>
+                    <div class="job-card__meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Remote</span>
+                        <span><i class="fas fa-clock"></i> Full-time</span>
+                        <span><i class="fas fa-dollar-sign"></i> $120k – $160k</span>
+                    </div>
+                    <div class="job-card__tags"><span>React</span><span>TypeScript</span><span>Next.js</span></div>
+                </div>
+                <div class="job-card">
+                    <div class="job-card__top">
+                        <img src="https://picsum.photos/seed/logo2/48/48" alt="Company" class="job-card__logo" loading="lazy" />
+                        <button class="job-card__bookmark"><i class="far fa-bookmark"></i></button>
+                    </div>
+                    <h3><a href="job-details.html?id=2">Product Designer</a></h3>
+                    <span class="job-card__company">Creative Studio</span>
+                    <div class="job-card__meta">
+                        <span><i class="fas fa-map-marker-alt"></i> New York</span>
+                        <span><i class="fas fa-clock"></i> Full-time</span>
+                        <span><i class="fas fa-dollar-sign"></i> $90k – $120k</span>
+                    </div>
+                    <div class="job-card__tags"><span>Figma</span><span>UI/UX</span><span>Design Systems</span></div>
+                </div>
+                <div class="job-card">
+                    <div class="job-card__top">
+                        <img src="https://picsum.photos/seed/logo3/48/48" alt="Company" class="job-card__logo" loading="lazy" />
+                        <button class="job-card__bookmark"><i class="far fa-bookmark"></i></button>
+                    </div>
+                    <h3><a href="job-details.html?id=3">DevOps Engineer</a></h3>
+                    <span class="job-card__company">CloudSphere</span>
+                    <div class="job-card__meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Austin, TX</span>
+                        <span><i class="fas fa-clock"></i> Full-time</span>
+                        <span><i class="fas fa-dollar-sign"></i> $130k – $170k</span>
+                    </div>
+                    <div class="job-card__tags"><span>AWS</span><span>Kubernetes</span><span>Terraform</span></div>
+                </div>
+                <div class="job-card">
+                    <div class="job-card__top">
+                        <img src="https://picsum.photos/seed/logo4/48/48" alt="Company" class="job-card__logo" loading="lazy" />
+                        <button class="job-card__bookmark"><i class="far fa-bookmark"></i></button>
+                    </div>
+                    <h3><a href="job-details.html?id=4">Data Analyst</a></h3>
+                    <span class="job-card__company">DataViz Labs</span>
+                    <div class="job-card__meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Chicago, IL</span>
+                        <span><i class="fas fa-clock"></i> Full-time</span>
+                        <span><i class="fas fa-dollar-sign"></i> $85k – $110k</span>
+                    </div>
+                    <div class="job-card__tags"><span>SQL</span><span>Python</span><span>Tableau</span></div>
+                </div>
+            </div>
+            <div class="featured-jobs__cta">
+                <a href="jobs.html" class="btn btn--primary">View All Jobs <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY HIREHUB -->
+    <section class="why-hirehub">
+        <div class="container why-hirehub__container">
+            <div class="why-hirehub__image">
+                <img src="/Office team meeting.jpg" alt="Why HireHub" loading="lazy" />
+            </div>
+            <div class="why-hirehub__content">
+                <span class="section-header__tag">Why HireHub</span>
+                <h2>Your Career Journey <span>Starts Here</span></h2>
+                <p>We connect talented professionals with amazing companies. Here's why you'll love HireHub.</p>
+                <ul class="why-hirehub__list">
+                    <li><i class="fas fa-check-circle"></i> 10,000+ active job listings</li>
+                    <li><i class="fas fa-check-circle"></i> Top companies from around the world</li>
+                    <li><i class="fas fa-check-circle"></i> Personalized job recommendations</li>
+                    <li><i class="fas fa-check-circle"></i> Easy application &amp; tracking</li>
+                    <li><i class="fas fa-check-circle"></i> Free career resources &amp; tips</li>
+                </ul>
+                <a href="about.html" class="btn btn--primary">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-header__tag">Testimonials</span>
+                <h2>What Our Users Say</h2>
+                <p>Real stories from people who found their dream jobs through HireHub.</p>
+            </div>
+            <div class="testimonials__grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-card__stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"HireHub made my job search effortless. I found my dream role at a top company in just two weeks!"</p>
+                    <div class="testimonial-card__author">
+                        <img src="https://i.pravatar.cc/44?img=1" alt="Sarah" loading="lazy" />
+                        <div><strong>Sarah Johnson</strong><span>Product Manager, Google</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-card__stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"The best job portal I've ever used. The filters and recommendations are spot on."</p>
+                    <div class="testimonial-card__author">
+                        <img src="https://i.pravatar.cc/44?img=2" alt="David" loading="lazy" />
+                        <div><strong>David Chen</strong><span>Senior Engineer, Amazon</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-card__stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"I hired three amazing developers through HireHub. The quality of candidates is outstanding."</p>
+                    <div class="testimonial-card__author">
+                        <img src="https://i.pravatar.cc/44?img=3" alt="Emily" loading="lazy" />
+                        <div><strong>Emily Rodriguez</strong><span>CTO, TechFlow Inc.</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-header__tag">FAQ</span>
+                <h2>Frequently Asked Questions</h2>
+                <p>Everything you need to know about HireHub.</p>
+            </div>
+            <div class="faq__accordion">
+                <div class="faq__item">
+                    <button class="faq__question" aria-expanded="false"><span>How do I create an account?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq__answer"><p>Click the "Sign Up" button on the top right corner of the page. Fill in your details, verify your email, and you're ready to start applying for jobs.</p></div>
+                </div>
+                <div class="faq__item">
+                    <button class="faq__question" aria-expanded="false"><span>Is HireHub free to use?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq__answer"><p>Yes! HireHub is completely free for job seekers. You can browse jobs, apply, and track your applications at no cost.</p></div>
+                </div>
+                <div class="faq__item">
+                    <button class="faq__question" aria-expanded="false"><span>How do I apply for a job?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq__answer"><p>Browse the job listings, click on a job you're interested in, and hit the "Apply Now" button. Follow the instructions to submit your application.</p></div>
+                </div>
+                <div class="faq__item">
+                    <button class="faq__question" aria-expanded="false"><span>Can companies post jobs for free?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq__answer"><p>Companies can post jobs with a free basic listing. For enhanced visibility and premium features, we offer paid plans with additional benefits.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+        <div class="container newsletter__container">
+            <div class="newsletter__content">
+                <h2>Subscribe to Our Newsletter</h2>
+                <p>Get the latest job listings, career tips, and industry insights delivered to your inbox.</p>
+                <form class="newsletter__form" id="newsletterForm">
+                    <input type="email" placeholder="Enter your email address" required />
+                    <button type="submit" class="btn btn--primary">Subscribe <i class="fas fa-arrow-right"></i></button>
+                </form>
+                <span class="newsletter__note">No spam. Unsubscribe anytime.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer__container">
+            <div class="footer__brand">
+                <a href="index.html" class="navbar__logo"><i class="fas fa-briefcase navbar__logo-icon"></i><span>Hire<span>Hub</span></span></a>
+                <p>Connecting talent with opportunity. The modern job portal for the future of work.</p>
+                <div class="footer__social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer__links"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="404.html">Careers</a></li><li><a href="404.html">Blog</a></li></ul></div>
+            <div class="footer__links"><h4>For Job Seekers</h4><ul><li><a href="jobs.html">Browse Jobs</a></li><li><a href="404.html">Resume Builder</a></li><li><a href="404.html">Career Tips</a></li><li><a href="404.html">Interview Prep</a></li></ul></div>
+            <div class="footer__links"><h4>For Employers</h4><ul><li><a href="404.html">Post a Job</a></li><li><a href="404.html">Pricing</a></li><li><a href="404.html">Talent Search</a></li><li><a href="404.html">Employer Resources</a></li></ul></div>
+            <div class="footer__links"><h4>Support</h4><ul><li><a href="contact.html">Help Center</a></li><li><a href="404.html">Privacy Policy</a></li><li><a href="404.html">Terms of Service</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+        </div>
+        <div class="footer__bottom"><div class="container"><p>&copy; 2026 <strong>HireHub</strong>. All rights reserved. Built with <i class="fas fa-heart" style="color:#e74c3c;"></i> for the future of work.</p></div></div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/darkmode.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/filter.js"></script>
+    <script src="js/bookmark.js"></script>
+    <script src="js/validation.js"></script>
+</body>
+</html>

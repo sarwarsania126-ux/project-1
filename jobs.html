@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jobs – HireHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+        <div class="container navbar__container">
+            <a href="index.html" class="navbar__logo"><i class="fas fa-briefcase navbar__logo-icon"></i><span>Hire<span>Hub</span></span></a>
+            <ul class="navbar__links" id="navbarLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="jobs.html" class="active">Jobs</a></li>
+                <li><a href="companies.html">Companies</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="navbar__actions">
+                <button class="navbar__dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+                <a href="login.html" class="btn btn--outline btn--sm">Log In</a>
+                <a href="register.html" class="btn btn--primary btn--sm">Sign Up</a>
+                <button class="navbar__hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- JOBS SEARCH BANNER -->
+    <section class="search-banner" style="padding-top: calc(var(--navbar-height) + var(--space-8));">
+        <div class="container search-banner__container">
+            <div class="search-banner__content">
+                <span class="section-header__tag">Jobs</span>
+                <h1>Find Your <span>Next Opportunity</span></h1>
+                <p>Search through thousands of job listings from the world's best companies.</p>
+                <div class="hero__search" style="max-width:100%; background:var(--color-white);">
+                    <div class="hero__search-input"><i class="fas fa-search"></i><input type="text" id="jobSearchInput" placeholder="Job title, keyword, or company" /></div>
+                    <div class="hero__search-input"><i class="fas fa-map-marker-alt"></i><input type="text" id="locationSearchInput" placeholder="City or remote" /></div>
+                    <button class="btn btn--primary" id="searchButton">Search Jobs</button>
+                </div>
+                <div style="margin-top:var(--space-3);font-size:var(--fs-sm);color:var(--color-text-muted);"><span id="resultCount">0</span> jobs found</div>
+            </div>
+            <div class="search-banner__image">
+                <img src="/Job interview office.jpg" alt="Job search" loading="lazy" />
+            </div>
+        </div>
+    </section>
+
+    <!-- JOBS LISTING -->
+    <section class="featured-jobs" style="padding-top:var(--space-8);">
+        <div class="container">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-4);margin-bottom:var(--space-6);">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);">
+                    <label for="sortJobs" style="font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--color-text-secondary);">Sort by:</label>
+                    <select id="sortJobs" style="width:auto;padding:var(--space-2) var(--space-4);border-radius:var(--radius-md);font-size:var(--fs-sm);background:var(--color-white);border:1px solid var(--color-border);">
+                        <option value="newest">Newest</option>
+                        <option value="salary-high">Salary: High to Low</option>
+                        <option value="salary-low">Salary: Low to High</option>
+                        <option value="relevance">Relevance</option>
+                    </select>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);">
+                    <div class="view-toggle">
+                        <button class="view-toggle__btn active" data-view="grid"><i class="fas fa-th"></i></button>
+                        <button class="view-toggle__btn" data-view="list"><i class="fas fa-list"></i></button>
+                    </div>
+                    <button class="btn btn--outline btn--sm" id="clearAllFilters"><i class="fas fa-times"></i> Clear Filters</button>
+                </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:280px 1fr;gap:var(--space-6);align-items:start;">
+                <!-- FILTER PANEL -->
+                <aside class="filter-panel">
+                    <div class="filter-panel__header"><h4><i class="fas fa-sliders-h" style="margin-right:var(--space-2);"></i> Filters</h4><button class="filter-panel__clear" id="clearFilters">Clear all</button></div>
+                    <div class="filter-panel__group"><label>Job Type</label><div class="filter-options" data-filter-group="jobType">
+                        <label class="chip chip--clickable"><input type="checkbox" value="full-time" style="display:none;" /> Full-time</label>
+                        <label class="chip chip--clickable"><input type="checkbox" value="part-time" style="display:none;" /> Part-time</label>
+                        <label class="chip chip--clickable"><input type="checkbox" value="contract" style="display:none;" /> Contract</label>
+                        <label class="chip chip--clickable"><input type="checkbox" value="internship" style="display:none;" /> Internship</label>
+                        <label class="chip chip--clickable"><input type="checkbox" value="freelance" style="display:none;" /> Freelance</label>
+                    </div></div>
+                    <div class="filter-panel__group"><label>Category</label><div class="filter-options" data-filter-group="category">
+                        <label class="chip chip--clickable"><input type="checkbox" value="development" style="display:none;" /> Development</label>
+                        <label class="chip chip--clickable"><input type="checkbox" value="design" style="display:none;" /> Design</label>
+                        <label class="chip chip--clickable"><input type="checkbox" value="marketing" style="display:none;" /> Marketing</label>
+                        <label class="chip chip--clickable"><input type="checkbox" value="data science" style="display:none;" /> Data Science</label>
+                        <label class="chip chip--clickable"><input type="checkbox" value="customer support" style="display:none;" /> Customer Support</label>
+                        <label class="chip chip--clickable"><input type="checkbox" value="security" style="display:none;" /> Security</label>
+                        <label class="chip chip--clickable"><input type="checkbox" value="ai & ml" style="display:none;" /> AI &amp; ML</label>
+                        <label class="chip chip--clickable"><input type="checkbox" value="finance" style="display:none;" /> Finance</label>
+                    </div></div>
+                    <div class="filter-panel__group"><label>Experience</label><div class="filter-options" data-filter-group="experience">
+                        <label class="chip chip--clickable"><input type="checkbox" value="entry level" style="display:none;" /> Entry Level</label>
+                        <label class="chip chip--clickable"><input type="checkbox" value="mid-level" style="display:none;" /> Mid-Level</label>
+                        <label class="chip chip--clickable"><input type="checkbox" value="senior" style="display:none;" /> Senior</label>
+                        <label class="chip chip--clickable"><input type="checkbox" value="expert" style="display:none;" /> Expert</label>
+                    </div></div>
+                    <div class="filter-panel__group"><label>Salary Range</label>
+                        <div style="display:flex;gap:var(--space-4);align-items:center;margin-top:var(--space-2);">
+                            <span style="font-size:var(--fs-sm);color:var(--color-text-muted);" id="salaryMinDisplay">$0</span>
+                            <input type="range" id="salaryMin" min="0" max="200000" step="10000" value="0" style="flex:1;" />
+                            <input type="range" id="salaryMax" min="0" max="200000" step="10000" value="200000" style="flex:1;" />
+                            <span style="font-size:var(--fs-sm);color:var(--color-text-muted);" id="salaryMaxDisplay">$200,000</span>
+                        </div>
+                    </div>
+                    <div class="filter-panel__group"><label style="display:flex;align-items:center;gap:var(--space-3);cursor:pointer;"><input type="checkbox" id="remoteOnly" /><span>Remote only</span></label></div>
+                </aside>
+
+                <!-- JOB GRID -->
+                <div>
+                    <div class="job-grid" id="jobGrid">
+                        <div class="job-card" data-job-id="1">
+                            <div class="job-card__top"><img src="https://picsum.photos/seed/logo1/48/48" alt="TechFlow" class="job-card__logo" loading="lazy" /><button class="job-card__bookmark" data-job-id="1"><i class="far fa-bookmark"></i></button></div>
+                            <h3><a href="job-details.html?id=1">Senior Frontend Developer</a></h3>
+                            <span class="job-card__company">TechFlow Inc.</span>
+                            <div class="job-card__meta"><span><i class="fas fa-map-marker-alt"></i> Remote</span><span><i class="fas fa-clock"></i> Full-time</span><span><i class="fas fa-dollar-sign"></i> $120,000 – $160,000</span></div>
+                            <div class="job-card__tags"><span>React</span><span>TypeScript</span><span>Next.js</span></div>
+                        </div>
+                        <div class="job-card" data-job-id="2">
+                            <div class="job-card__top"><img src="https://picsum.photos/seed/logo2/48/48" alt="Creative" class="job-card__logo" loading="lazy" /><button class="job-card__bookmark" data-job-id="2"><i class="far fa-bookmark"></i></button></div>
+                            <h3><a href="job-details.html?id=2">Product Designer</a></h3>
+                            <span class="job-card__company">Creative Studio</span>
+                            <div class="job-card__meta"><span><i class="fas fa-map-marker-alt"></i> New York, NY</span><span><i class="fas fa-clock"></i> Full-time</span><span><i class="fas fa-dollar-sign"></i> $90,000 – $120,000</span></div>
+                            <div class="job-card__tags"><span>Figma</span><span>UI/UX</span><span>Design Systems</span></div>
+                        </div>
+                        <div class="job-card" data-job-id="3">
+                            <div class="job-card__top"><img src="https://picsum.photos/seed/logo3/48/48" alt="CloudSphere" class="job-card__logo" loading="lazy" /><button class="job-card__bookmark" data-job-id="3"><i class="far fa-bookmark"></i></button></div>
+                            <h3><a href="job-details.html?id=3">DevOps Engineer</a></h3>
+                            <span class="job-card__company">CloudSphere</span>
+                            <div class="job-card__meta"><span><i class="fas fa-map-marker-alt"></i> Austin, TX</span><span><i class="fas fa-clock"></i> Full-time</span><span><i class="fas fa-dollar-sign"></i> $130,000 – $170,000</span></div>
+                            <div class="job-card__tags"><span>AWS</span><span>Kubernetes</span><span>Terraform</span></div>
+                        </div>
+                        <div class="job-card" data-job-id="4">
+                            <div class="job-card__top"><img src="https://picsum.photos/seed/logo4/48/48" alt="DataViz" class="job-card__logo" loading="lazy" /><button class="job-card__bookmark" data-job-id="4"><i class="far fa-bookmark"></i></button></div>
+                            <h3><a href="job-details.html?id=4">Data Analyst</a></h3>
+                            <span class="job-card__company">DataViz Labs</span>
+                            <div class="job-card__meta"><span><i class="fas fa-map-marker-alt"></i> Chicago, IL</span><span><i class="fas fa-clock"></i> Full-time</span><span><i class="fas fa-dollar-sign"></i> $85,000 – $110,000</span></div>
+                            <div class="job-card__tags"><span>SQL</span><span>Python</span><span>Tableau</span></div>
+                        </div>
+                        <div class="job-card" data-job-id="5">
+                            <div class="job-card__top"><img src="https://picsum.photos/seed/logo5/48/48" alt="API" class="job-card__logo" loading="lazy" /><button class="job-card__bookmark" data-job-id="5"><i class="far fa-bookmark"></i></button></div>
+                            <h3><a href="job-details.html?id=5">Backend Engineer (Node.js)</a></h3>
+                            <span class="job-card__company">API Wizards</span>
+                            <div class="job-card__meta"><span><i class="fas fa-map-marker-alt"></i> San Francisco, CA</span><span><i class="fas fa-clock"></i> Full-time</span><span><i class="fas fa-dollar-sign"></i> $140,000 – $180,000</span></div>
+                            <div class="job-card__tags"><span>Node.js</span><span>Express</span><span>PostgreSQL</span></div>
+                        </div>
+                        <div class="job-card" data-job-id="6">
+                            <div class="job-card__top"><img src="https://picsum.photos/seed/logo6/48/48" alt="GrowthFuel" class="job-card__logo" loading="lazy" /><button class="job-card__bookmark" data-job-id="6"><i class="far fa-bookmark"></i></button></div>
+                            <h3><a href="job-details.html?id=6">Marketing Manager</a></h3>
+                            <span class="job-card__company">GrowthFuel</span>
+                            <div class="job-card__meta"><span><i class="fas fa-map-marker-alt"></i> Remote</span><span><i class="fas fa-clock"></i> Full-time</span><span><i class="fas fa-dollar-sign"></i> $95,000 – $130,000</span></div>
+                            <div class="job-card__tags"><span>SEO</span><span>SEM</span><span>Content Marketing</span></div>
+                        </div>
+                        <div class="job-card" data-job-id="7">
+                            <div class="job-card__top"><img src="https://picsum.photos/seed/logo7/48/48" alt="Neural" class="job-card__logo" loading="lazy" /><button class="job-card__bookmark" data-job-id="7"><i class="far fa-bookmark"></i></button></div>
+                            <h3><a href="job-details.html?id=7">AI Research Scientist</a></h3>
+                            <span class="job-card__company">Neural Labs</span>
+                            <div class="job-card__meta"><span><i class="fas fa-map-marker-alt"></i> Boston, MA</span><span><i class="fas fa-clock"></i> Full-time</span><span><i class="fas fa-dollar-sign"></i> $150,000 – $200,000</span></div>
+                            <div class="job-card__tags"><span>Python</span><span>PyTorch</span><span>Deep Learning</span></div>
+                        </div>
+                        <div class="job-card" data-job-id="8">
+                            <div class="job-card__top"><img src="https://picsum.photos/seed/logo8/48/48" alt="SupportHub" class="job-card__logo" loading="lazy" /><button class="job-card__bookmark" data-job-id="8"><i class="far fa-bookmark"></i></button></div>
+                            <h3><a href="job-details.html?id=8">Customer Support Specialist</a></h3>
+                            <span class="job-card__company">SupportHub</span>
+                            <div class="job-card__meta"><span><i class="fas fa-map-marker-alt"></i> Remote</span><span><i class="fas fa-clock"></i> Full-time</span><span><i class="fas fa-dollar-sign"></i> $50,000 – $70,000</span></div>
+                            <div class="job-card__tags"><span>Communication</span><span>Empathy</span><span>Zendesk</span></div>
+                        </div>
+                    </div>
+                    <div id="noResultsMessage" class="empty-state" style="display:none;padding:var(--space-8) 0;">
+                        <div class="empty-state__icon"><i class="fas fa-search"></i></div>
+                        <h3>No jobs found</h3>
+                        <p>Try adjusting your search terms or filters to find more opportunities.</p>
+                    </div>
+                    <nav class="pagination" id="paginationContainer"></nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer__container">
+            <div class="footer__brand">
+                <a href="index.html" class="navbar__logo"><i class="fas fa-briefcase navbar__logo-icon"></i><span>Hire<span>Hub</span></span></a>
+                <p>Connecting talent with opportunity. The modern job portal for the future of work.</p>
+                <div class="footer__social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer__links"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="404.html">Careers</a></li><li><a href="404.html">Blog</a></li></ul></div>
+            <div class="footer__links"><h4>For Job Seekers</h4><ul><li><a href="jobs.html">Browse Jobs</a></li><li><a href="404.html">Resume Builder</a></li><li><a href="404.html">Career Tips</a></li><li><a href="404.html">Interview Prep</a></li></ul></div>
+            <div class="footer__links"><h4>For Employers</h4><ul><li><a href="404.html">Post a Job</a></li><li><a href="404.html">Pricing</a></li><li><a href="404.html">Talent Search</a></li><li><a href="404.html">Employer Resources</a></li></ul></div>
+            <div class="footer__links"><h4>Support</h4><ul><li><a href="contact.html">Help Center</a></li><li><a href="404.html">Privacy Policy</a></li><li><a href="404.html">Terms of Service</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+        </div>
+        <div class="footer__bottom"><div class="container"><p>&copy; 2026 <strong>HireHub</strong>. All rights reserved.</p></div></div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/darkmode.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/filter.js"></script>
+    <script src="js/bookmark.js"></script>
+    <script src="js/validation.js"></script>
+</body>
+</html>
